@@ -1,0 +1,1559 @@
+<!doctype html>
+<html lang="vi" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>English Practice Test 2</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&amp;family=Baloo+2:wght@500;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+html,body{height:100%;margin:0;font-family:'Nunito',sans-serif;overflow:auto}
+*{box-sizing:border-box}
+.app-wrap{min-height:100%;width:100%;background:linear-gradient(135deg,#e0f2fe 0%,#fff 40%,#fce7f3 100%)}
+.btn-opt{transition:all .2s;border:3px solid #bae6fd;border-radius:16px;padding:14px 20px;background:#fff;cursor:pointer;text-align:left;font-size:1.05rem;font-weight:600;color:#1e3a5f}
+.btn-opt:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 6px 20px rgba(56,189,248,.3);border-color:#38bdf8}
+.btn-opt:disabled{cursor:default}
+.btn-opt.correct{background:linear-gradient(135deg,#bbf7d0,#dcfce7);border-color:#22c55e;color:#166534}
+.btn-opt.wrong{background:linear-gradient(135deg,#fecaca,#fee2e2);border-color:#ef4444;color:#991b1b}
+.btn-opt.show-correct{background:linear-gradient(135deg,#bbf7d0,#dcfce7);border-color:#22c55e;color:#166534;opacity:.7}
+.progress-fill{transition:width .4s ease}
+.explain-box{animation:slideUp .3s ease}
+@keyframes slideUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pop{0%{transform:scale(.95)}50%{transform:scale(1.03)}100%{transform:scale(1)}}
+.pop{animation:pop .3s ease}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.78rem;font-weight:700}
+.highlight-sentence{background:linear-gradient(135deg,#fef08a,#fde68a);padding:2px 4px;border-radius:4px;font-weight:700}
+.drag-word{display:inline-flex;padding:6px 14px;margin:4px;border-radius:12px;background:#e0f2fe;border:2px solid #7dd3fc;cursor:grab;font-weight:700;transition:all .15s;user-select:none}
+.drag-word:hover{background:#bae6fd;transform:scale(1.05)}
+.drag-word.placed{background:#c4b5fd;border-color:#8b5cf6;color:#4c1d95}
+.drop-zone{min-height:52px;border:2px dashed #93c5fd;border-radius:14px;padding:8px;display:flex;flex-wrap:wrap;gap:4px;transition:all .2s}
+.drop-zone.over{background:#dbeafe;border-color:#3b82f6}
+.writing-input{border:2px solid #bae6fd;border-radius:12px;padding:12px 16px;width:100%;font-size:1rem;font-family:'Nunito',sans-serif;transition:border-color .2s;outline:none}
+.writing-input:focus{border-color:#f472b6;box-shadow:0 0 0 3px rgba(244,114,182,.2)}
+.nav-tab{padding:8px 16px;border-radius:12px 12px 0 0;font-weight:700;cursor:pointer;transition:all .2s;border:2px solid transparent;border-bottom:none}
+.nav-tab.active{background:#0284c7;color:#fff;border-color:#0284c7}
+.nav-tab:not(.active){background:#e0f2fe;color:#0369a1}
+.nav-tab:not(.active):hover{background:#bae6fd}
+.section-badge{display:inline-block;padding:4px 14px;border-radius:99px;font-weight:800;font-size:.85rem;letter-spacing:.5px}
+</style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div class="app-wrap" id="app">
+   <!-- HEADER -->
+   <header class="text-center pt-6 pb-4 px-4">
+    <h1 id="mainTitle" class="text-3xl md:text-4xl font-black" style="font-family:'Baloo 2',cursive;color:#0369a1">🎯 English Practice Test 2</h1>
+    <p class="text-pink-400 font-bold mt-1">Học tiếng Anh vui nhộn &amp; hiệu quả!</p>
+   </header><!-- NAV TABS -->
+   <nav class="flex justify-center gap-1 px-4 flex-wrap" id="navTabs">
+    <button class="nav-tab active" onclick="switchSection(0)">🔤 A. Phonetics</button> <button class="nav-tab" onclick="switchSection(1)">📝 B. Grammar</button> <button class="nav-tab" onclick="switchSection(2)">📖 C. Reading</button> <button class="nav-tab" onclick="switchSection(3)">✍️ D. Writing</button>
+   </nav><!-- MAIN CONTENT -->
+   <main class="max-w-3xl mx-auto px-4 pb-10 mt-4" id="mainContent"></main>
+  </div>
+  <script>
+// ===== AUDIO =====
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+function playSound(type){
+  const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+  o.connect(g);g.connect(audioCtx.destination);
+  if(type==='correct'){o.type='sine';o.frequency.setValueAtTime(880,audioCtx.currentTime);o.frequency.setValueAtTime(1100,audioCtx.currentTime+.1);g.gain.setValueAtTime(.3,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.01,audioCtx.currentTime+.4);o.start();o.stop(audioCtx.currentTime+.4)}
+  else{o.type='square';o.frequency.setValueAtTime(200,audioCtx.currentTime);g.gain.setValueAtTime(.2,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.01,audioCtx.currentTime+.3);o.start();o.stop(audioCtx.currentTime+.3)}
+}
+
+// ===== DATA =====
+const sections = [
+  // SECTION A - PHONETICS
+  {
+    name:"A. PHONETICS", icon:"🔤", color:"#0284c7",
+    questions:[
+      {
+        id:1, type:"mcq",
+        stem:"Choose the word whose underlined part <b>'o'</b> is pronounced differently.",
+        options:["A. ceremony","B. offerings","C. costume","D. pocket"],
+        correct:0,
+        explain:`<div class="space-y-3">
+<p><span class="tag bg-green-100 text-green-700">✅ Đáp án: A. ceremony</span></p>
+<p class="font-bold text-sky-700">📚 Phân tích phát âm chữ "o" chi tiết:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>A. ceremony</b> /ˈserəməni/ → "o" đọc là <b>/ə/</b> (âm schwa, giảm nhẹ) ← <span class="text-red-500 font-bold">KHÁC HẰT</span></li>
+<li><b>B. offerings</b> /ˈɒfərɪŋz/ → "o" đọc là /ɒ/ (âm "o" ngắn, tròn môi, rõ ràng)</li>
+<li><b>C. costume</b> /ˈkɒstjuːm/ → "o" đọc là /ɒ/ (âm "o" ngắn, tròn môi)</li>
+<li><b>D. pocket</b> /ˈpɒkɪt/ → "o" đọc là /ɒ/ (âm "o" ngắn, tròn môi)</li>
+</ul>
+<p class="font-bold text-sky-700">🧩 Giải thích cấu trúc từ:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>"ceremony" (3 âm tiết)</b>: CER-e-MON-y → "o" ở âm tiết 3 không nhấn → giảm nhẹ thành /ə/ (schwa)</li>
+<li><b>"offerings"</b>: OFF-er-ings → "o" ở âm tiết 1 nhấn → giữ nguyên /ɒ/</li>
+<li><b>"costume"</b>: COS-tume → "o" ở âm tiết 1 nhấn → giữ nguyên /ɒ/</li>
+<li><b>"pocket"</b>: POCK-et → "o" ở âm tiết 1 nhấn → giữ nguyên /ɒ/</li>
+</ul>
+<p class="font-bold text-sky-700">📖 Quy tắc ngữ âm:</p>
+<p>Chữ "o" trong <b>âm tiết nhấn</b> → phát âm /ɒ/ (rõ ràng)</p>
+<p>Chữ "o" trong <b>âm tiết không nhấn</b> → phát âm /ə/ (giảm nhẹ - schwa)</p>
+<p class="font-bold text-pink-500">⚠️ Lỗi thường gặp:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li>Nhầm lẫn "ceremony" và "pocket" vì cả hai có chữ "o" → nhưng phát âm khác nhau (schwa vs /ɒ/)</li>
+<li>Không nhận ra "ceremony" có âm tiết không nhấn → "o" sẽ giảm nhẹ</li>
+<li>Chỉ nghe từ mà không chú ý đến vị trí nhấn của âm tiết</li>
+</ul>
+<p class="font-bold text-sky-700">💡 Mẹo ghi nhớ:</p>
+<p><b>"ceremony"</b> = cer-e-MON-y (4 âm tiết, nhấn âm 3) → "o" ở vị trí không nhấn → /ə/ KHÁC</p>
+<p>Các từ khác (offerings, costume, pocket) đều có "o" ở âm tiết nhấn → /ɒ/ GIỐNG NHAU</p>
+</div>`
+      },
+      {
+        id:2, type:"mcq",
+        stem:"Choose the word whose underlined part <b>'e'</b> is pronounced differently.",
+        options:["A. lantern","B. mother","C. event","D. celebrate"],
+        correct:2,
+        explain:`<div class="space-y-3">
+<p><span class="tag bg-green-100 text-green-700">✅ Đáp án: C. event</span></p>
+<p class="font-bold text-sky-700">📚 Phân tích phát âm chữ "e":</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>A. lantern</b> /ˈlæntən/ → "e" đọc là /ə/ (schwa)</li>
+<li><b>B. mother</b> /ˈmʌðə/ → "e" đọc là /ə/ (schwa)</li>
+<li><b>C. event</b> /ɪˈvent/ → "e" đọc là <b>/ɪ/</b> ← <span class="text-red-500 font-bold">KHÁC</span></li>
+<li><b>D. celebrate</b> /ˈselɪbreɪt/ → "e" đọc là /e/</li>
+</ul>
+<p class="font-bold text-pink-500">⚠️ "event" có "e" đầu đọc /ɪ/ — khác hoàn toàn với âm /ə/ của các từ còn lại.</p>
+<p class="font-bold text-sky-700">💡 Mẹo:</p>
+<p>Chữ "e" ở đầu từ + trước phụ âm kép thường đọc /ɪ/ (event, enough, enjoy).</p>
+</div>`
+      },
+      {
+        id:3, type:"mcq",
+        stem:"Choose the word whose underlined part <b>'st'</b> is pronounced differently.",
+        options:["A. question","B. station","C. stamp","D. test"],
+        correct:0,
+        explain:`<div class="space-y-3">
+<p><span class="tag bg-green-100 text-green-700">✅ Đáp án: A. question</span></p>
+<p class="font-bold text-sky-700">📚 Phân tích phát âm "st":</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>A. question</b> /ˈkwestʃən/ → "st" trong "stion" đọc là <b>/stʃ/</b> (gần như /ʃ/) ← <span class="text-red-500 font-bold">KHÁC</span></li>
+<li><b>B. station</b> /ˈsteɪʃən/ → "st" đọc là /st/</li>
+<li><b>C. stamp</b> /stæmp/ → "st" đọc là /st/</li>
+<li><b>D. test</b> /test/ → "st" đọc là /st/</li>
+</ul>
+<p class="font-bold text-pink-500">⚠️ Trong "question", tổ hợp "-stion" tạo ra âm /ʃən/ khác biệt!</p>
+<p class="font-bold text-sky-700">💡 Mẹo:</p>
+<p>"stion" → thường đọc /ʃən/ hoặc /stʃən/. Các từ: question, suggestion, congestion đều theo quy tắc này.</p>
+</div>`
+      },
+      {
+        id:4, type:"mcq",
+        stem:"Choose the word whose <b>main stress</b> is placed differently.",
+        options:["A. custom","B. return","C. wallet","D. festive"],
+        correct:1,
+        explain:`<div class="space-y-3">
+<p><span class="tag bg-green-100 text-green-700">✅ Đáp án: B. return</span></p>
+<p class="font-bold text-sky-700">📚 Phân tích trọng âm:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>A. custom</b> /ˈkʌstəm/ → trọng âm ở âm tiết <b>1</b></li>
+<li><b>B. return</b> /rɪˈtɜːn/ → trọng âm ở âm tiết <b>2</b> ← <span class="text-red-500 font-bold">KHÁC</span></li>
+<li><b>C. wallet</b> /ˈwɒlɪt/ → trọng âm ở âm tiết <b>1</b></li>
+<li><b>D. festive</b> /ˈfestɪv/ → trọng âm ở âm tiết <b>1</b></li>
+</ul>
+<p class="font-bold text-sky-700">💡 Mẹo:</p>
+<p>Từ 2 âm tiết: danh từ/tính từ thường nhấn âm 1 (CUStom, WALLet). Động từ thường nhấn âm 2 (reTURN).</p>
+</div>`
+      },
+      {
+        id:5, type:"mcq",
+        stem:"Choose the word whose <b>main stress</b> is placed differently.",
+        options:["A. decorate","B. ancestor","C. pharmacy","D. performance"],
+        correct:3,
+        explain:`<div class="space-y-3">
+<p><span class="tag bg-green-100 text-green-700">✅ Đáp án: D. performance</span></p>
+<p class="font-bold text-sky-700">📚 Phân tích trọng âm:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>A. decorate</b> /ˈdekəreɪt/ → trọng âm ở âm tiết <b>1</b></li>
+<li><b>B. ancestor</b> /ˈænsestə/ → trọng âm ở âm tiết <b>1</b></li>
+<li><b>C. pharmacy</b> /ˈfɑːməsi/ → trọng âm ở âm tiết <b>1</b></li>
+<li><b>D. performance</b> /pəˈfɔːməns/ → trọng âm ở âm tiết <b>2</b> ← <span class="text-red-500 font-bold">KHÁC</span></li>
+</ul>
+<p class="font-bold text-sky-700">💡 Mẹo:</p>
+<p>Từ 3 âm tiết thường nhấn âm 1. Nhưng "performance" có hậu tố "-ance" → nhấn âm ngay trước nó.</p>
+</div>`
+      }
+    ]
+  },
+  // SECTION B - GRAMMAR
+  {
+    name:"B. GRAMMAR & VOCABULARY", icon:"📝", color:"#0369a1",
+    questions:[
+      {
+        id:6, type:"mcq",
+        stem:"My hometown ______ a ceremony every year to celebrate the good harvest.",
+        options:["A. holds","B. sells","C. gives","D. takes"],
+        correct:0,
+        explain:`<div class="space-y-3">
+<p><span class="tag bg-green-100 text-green-700">✅ Đáp án: A. holds</span></p>
+<p class="font-bold text-sky-700">📚 Giải thích từ vựng chi tiết:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>holds</b> = tổ chức (event, ceremony, meeting, party) → động từ chỉ hành động tổ chức một sự kiện</li>
+<li><b>sells</b> = bán → không phù hợp với "ceremony"</li>
+<li><b>gives</b> = cho, tặng → không dùng với "ceremony"</li>
+<li><b>takes</b> = lấy, tiêu tốn (thời gian) → không phù hợp</li>
+</ul>
+<p class="font-bold text-sky-700">🧩 Ngữ pháp / Cấu trúc:</p>
+<p><b>"hold a ceremony"</b> = collocation (cụm cố định) phổ biến trong tiếng Anh chính thức</p>
+<p>Ví dụ: "hold a meeting", "hold an event", "hold a party", "hold a conference"</p>
+<p class="font-bold text-sky-700">❌ Giải thích chi tiết từng đáp án sai:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>B. sells</b> → "My hometown sells a ceremony" không có ý nghĩa → bán lễ?</li>
+<li><b>C. gives</b> → "give a ceremony" không là collocation chuẩn → không bao giờ dùng</li>
+<li><b>D. takes</b> → "take a ceremony" sai cấu trúc → "take" thường dùng với thời gian (takes 2 hours)</li>
+</ul>
+<p class="font-bold text-sky-700">💡 Mẹo ghi nhớ:</p>
+<p><b>"hold + event/ceremony/meeting/party"</b> là cụm cực phổ biến trong thi TOEIC, IELTS, TOEFL!</p>
+</div>`
+      },
+      {
+        id:7, type:"mcq",
+        stem:"Rio Carnival is well-known ______ lively performances and colourful costumes.",
+        options:["A. for","B. in","C. about","D. of"],
+        correct:0,
+        explain:`<div class="space-y-3">
+<p><span class="tag bg-green-100 text-green-700">✅ Đáp án: A. for</span></p>
+<p class="font-bold text-sky-700">🧩 Cấu trúc + Collocation:</p>
+<p><b>"be well-known FOR + danh từ/sự vật"</b> = nổi tiếng vì</p>
+<p>Ví dụ: "Paris is famous for the Eiffel Tower", "Japan is known for sushi"</p>
+<p class="font-bold text-sky-700">❌ Giải thích chi tiết từng đáp án sai:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>B. in</b> → "well-known in" = nổi tiếng ở (nơi chốn), không phải nguyên nhân → sai ngữ cảnh</li>
+<li><b>C. about</b> → "known about" = biết về (thông tin) → không dùng với "well-known"</li>
+<li><b>D. of</b> → "well-known of" không phải cấu trúc chuẩn → sai hoàn toàn</li>
+</ul>
+<p class="font-bold text-sky-700">💡 Mẹo phân biệt:</p>
+<p><b>FOR</b> (vì cái gì) vs <b>IN</b> (ở đâu) vs <b>ABOUT</b> (về cái gì)</p>
+</div>`
+      },
+      {
+        id:8, type:"mcq",
+        stem:"Mom asked me to go to the ______ in order to buy some beef and sausages.",
+        options:["A. florist's","B. butcher's","C. newsagent's","D. greengrocer's"],
+        correct:1,
+        explain:`<div class="space-y-3">
+<p><span class="tag bg-green-100 text-green-700">✅ Đáp án: B. butcher's</span></p>
+<p class="font-bold text-sky-700">📚 Giải thích từ vựng - Loại cửa hàng:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>butcher's</b> = cửa hàng thịt → bán thịt, sausages (xúc xích)</li>
+<li><b>florist's</b> = cửa hàng hoa → bán hoa</li>
+<li><b>newsagent's</b> = cửa hàng báo → bán báo, tạp chí</li>
+<li><b>greengrocer's</b> = cửa hàng rau quả → bán rau, trái cây</li>
+</ul>
+<p class="font-bold text-sky-700">🧩 Ngữ pháp - Possessive 's:</p>
+<p>Tên cửa hàng thường thêm <b>'s</b> vào nghề của người: the butcher's, the baker's, the florist's</p>
+<p class="font-bold text-sky-700">❌ Giải thích chi tiết:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>A. florist's</b> → bán hoa, không phải thịt → sai hợp lý</li>
+<li><b>C. newsagent's</b> → bán báo tạp chí → không liên quan</li>
+<li><b>D. greengrocer's</b> → bán rau quả → không bán thịt</li>
+</ul>
+<p class="font-bold text-sky-700">💡 Mẹo ghi nhớ các cửa hàng:</p>
+<p>Beef (thịt bò) & sausages → <b>butcher's</b> | Milk, butter → <b>dairy</b> | Bread → <b>bakery</b></p>
+</div>`
+      },
+      {
+        id:9, type:"mcq",
+        stem:"I bought a lovely scarf at the nearby ______.",
+        options:["A. bookshop","B. shoes shop","C. bakery","D. clothes shop"],
+        correct:3,
+        explain:`<div class="space-y-3">
+<p><span class="tag bg-green-100 text-green-700">✅ Đáp án: D. clothes shop</span></p>
+<p class="font-bold text-sky-700">📚 Giải thích từ vựng - Loại cửa hàng:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>clothes shop</b> = cửa hàng quần áo → bán áo, quần, khăn (scarf)</li>
+<li><b>bookshop</b> = cửa hàng sách → bán sách</li>
+<li><b>shoes shop</b> = cửa hàng giày → bán giày</li>
+<li><b>bakery</b> = hiệu bánh → bán bánh</li>
+</ul>
+<p class="font-bold text-sky-700">🧩 Từ vựng chi tiết:</p>
+<p><b>scarf</b> = khăn quàng cổ/khăn đóng turban → là trang phục (clothing)</p>
+<p class="font-bold text-sky-700">❌ Giải thích chi tiết:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>A. bookshop</b> → bán sách → khăn không phải sách</li>
+<li><b>B. shoes shop</b> → bán giày → khăn không phải giày</li>
+<li><b>C. bakery</b> → bán bánh → khăn không phải bánh</li>
+</ul>
+<p class="font-bold text-sky-700">💡 Mẹo:</p>
+<p>Nhớ loại hàng hóa: scarf, dress, shirt, jacket → <b>clothes shop</b></p>
+</div>`
+      },
+      {
+        id:10, type:"mcq",
+        stem:"Villagers donated money and other things to ______ the festival.",
+        options:["A. open","B. remember","C. celebrate","D. set"],
+        correct:2,
+        explain:`<div class="space-y-3">
+<p><span class="tag bg-green-100 text-green-700">✅ Đáp án: C. celebrate</span></p>
+<p class="font-bold text-sky-700">📚 Giải thích từ vựng chi tiết:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>celebrate</b> = tổ chức, kỷ niệm (event, festival) → đúng ngữ cảnh</li>
+<li><b>open</b> = mở → "open a festival" có thể dùng nhưng không phổ biến</li>
+<li><b>remember</b> = nhớ → "remember a festival" sai cấu trúc</li>
+<li><b>set</b> = thiết lập → "set a festival" không phổ biến</li>
+</ul>
+<p class="font-bold text-sky-700">🧩 Cấu trúc collocation:</p>
+<p><b>"celebrate + festival/event/anniversary"</b> = cụm cố định rất phổ biến</p>
+<p>Ví dụ: "celebrate Christmas", "celebrate New Year", "celebrate a birthday"</p>
+<p class="font-bold text-sky-700">❌ Giải thích chi tiết từng đáp án sai:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>A. open</b> → "open a festival" có thể dùng (mở lễ khai mạc) nhưng <b>KHÔNG</b> là collocation chính đối với "donate money"</li>
+<li><b>B. remember</b> → "remember a festival" = nhớ lễ → sai ngữ cảnh (không phù hợp với "donate")</li>
+<li><b>D. set</b> → "set a festival" ít dùng → không phải collocation chuẩn</li>
+</ul>
+<p class="font-bold text-sky-700">💡 Mẹo:</p>
+<p>Thấy "donate" + "festival" → chọn <b>CELEBRATE</b> (quyên góp để tổ chức lễ)</p>
+</div>`
+      },
+      {
+        id:11, type:"mcq",
+        stem:"A lot of ______ activities are held as part of the Flower Festival in Da Lat.",
+        options:["A. cultural","B. art","C. literature","D. artist"],
+        correct:0,
+        explain:`<div class="space-y-3">
+<p><span class="tag bg-green-100 text-green-700">✅ Đáp án: A. cultural</span></p>
+<p class="font-bold text-sky-700">🧩 Ngữ pháp - Loại từ:</p>
+<p>Sau "A lot of ______" cần <b>tính từ</b> để bổ ngữ cho danh từ "activities"</p>
+<p>Cấu trúc: A lot of + <b>tính từ</b> + danh từ</p>
+<p class="font-bold text-sky-700">📚 Giải thích từ vựng:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>cultural (adj.)</b> = văn hóa → tính từ, đúng cấu trúc</li>
+<li><b>art (n.)</b> = nghệ thuật → danh từ, không phải tính từ</li>
+<li><b>literature (n.)</b> = văn học → danh từ, không phải tính từ</li>
+<li><b>artist (n.)</b> = nghệ sĩ → danh từ, không phải tính từ</li>
+</ul>
+<p class="font-bold text-sky-700">❌ Giải thích chi tiết:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>B. art</b> → danh từ, không bổ ngữ cho "activities" được</li>
+<li><b>C. literature</b> → danh từ, sai cấu trúc</li>
+<li><b>D. artist</b> → danh từ, không thể dùng tại vị trí này</li>
+</ul>
+<p class="font-bold text-sky-700">💡 Mẹo:</p>
+<p><b>art</b> → <b>artistic (adj.)</b> | <b>literature</b> → <b>literary (adj.)</b> | <b>artist</b> → <b>artistic (adj.)</b></p>
+</div>`
+      },
+      {
+        id:12, type:"mcq",
+        stem:"It is ______ to see elephants racing in the Elephant Race Festival in Dak Lak.",
+        options:["A. amaze","B. amazing","C. amazed","D. amazement"],
+        correct:1,
+        explain:`<div class="space-y-3">
+<p><span class="tag bg-green-100 text-green-700">✅ Đáp án: B. amazing</span></p>
+<p class="font-bold text-sky-700">🧩 Cấu trúc:</p>
+<p><b>"It is ______ + to V"</b> = cần tính từ để bổ ngữ chủ ngữ "It"</p>
+<p class="font-bold text-sky-700">📚 Phân biệt -ing vs -ed:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>amazing (adj.)</b> = (cái vật) tuyệt vời, đáng ngạc nhiên → miêu tả tính chất của sự vật</li>
+<li><b>amazed (adj.)</b> = (con người) ngạc nhiên → miêu tả cảm xúc của người</li>
+</ul>
+<p class="font-bold text-sky-700">❌ Giải thích chi tiết:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>A. amaze</b> → động từ nguyên thể, không phải tính từ</li>
+<li><b>C. amazed</b> → tính từ, nhưng dùng cho con người (I am amazed) → sai cấu trúc "It is amazed"</li>
+<li><b>D. amazement</b> → danh từ, không phải tính từ</li>
+</ul>
+<p class="font-bold text-sky-700">💡 Mẹo phân biệt:</p>
+<p><b>"It is interesting to..."</b> (sự vật tuyệt vời) | <b>"I am interested in..."</b> (con người quan tâm)</p>
+</div>`
+      },
+      {
+        id:13, type:"mcq",
+        stem:"She went to bed early ______ she didn't finish her work.",
+        options:["A. despite","B. although","C. however","D. in spite"],
+        correct:1,
+        explain:`<div class="space-y-3">
+<p><span class="tag bg-green-100 text-green-700">✅ Đáp án: B. although</span></p>
+<p class="font-bold text-sky-700">🧩 Phân tích cấu trúc:</p>
+<p>Câu có 2 mệnh đề trái nghĩa: "went to bed early" (đi ngủ sớm) ↔ "didn't finish her work" (chưa xong việc)</p>
+<p>→ Cần <b>liên từ nhượng bộ</b></p>
+<p class="font-bold text-sky-700">📚 Quy tắc + Giải thích:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>Although/Though + S + V</b>, S + V (nối 2 mệnh đề)</li>
+<li><b>Despite/In spite of + N/V-ing</b> (không nối mệnh đề)</li>
+</ul>
+<p class="font-bold text-sky-700">❌ Giải thích chi tiết:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>A. despite</b> → Despite + danh từ/V-ing, không + mệnh đề → "despite she didn't finish" sai cấu trúc</li>
+<li><b>C. however</b> → trạng từ liên kết, không thể nối 2 mệnh đề với dấu phẩy</li>
+<li><b>D. in spite</b> → cấu trúc "in spite of" (không "in spite" riêng) → sai</li>
+</ul>
+<p class="font-bold text-sky-700">💡 Mẹo:</p>
+<p><b>Although + mệnh đề đầy đủ (S+V)</b> | <b>Despite + danh từ hoặc V-ing</b></p>
+<p>Ví dụ: "Although it rained, we went..." vs "Despite the rain, we went..."</p>
+</div>`
+      },
+      {
+        id:14, type:"mcq",
+        stem:"I used to be ______ in watching lion dances and lantern parades in the Mid-Autumn Festival when I was a kid.",
+        options:["A. interesting","B. interested","C. excited","D. fascinated"],
+        correct:1,
+        explain:`<div class="space-y-3">
+<p><span class="tag bg-green-100 text-green-700">✅ Đáp án: B. interested</span></p>
+<p class="font-bold text-sky-700">🧩 Cấu trúc + Collocation:</p>
+<p><b>"be interested IN + N/V-ing"</b> = quan tâm đến, thích (cấu trúc chuẩn)</p>
+<p class="font-bold text-sky-700">📚 Phân biệt tính từ:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>interested (adj.)</b> = quan tâm, thích (cảm xúc của người) + in</li>
+<li><b>interesting (adj.)</b> = thú vị (tính chất của sự vật) → "an interesting movie"</li>
+<li><b>excited (adj.)</b> = phấn khích, hào hứng → thường "excited about"</li>
+<li><b>fascinated (adj.)</b> = bị cuốn hút → "fascinated by"</li>
+</ul>
+<p class="font-bold text-sky-700">❌ Giải thích chi tiết:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>A. interesting</b> → miêu tả sự vật, không phải cảm xúc người</li>
+<li><b>C. excited</b> → cấu trúc là "excited about" không phải "excited in"</li>
+<li><b>D. fascinated</b> → cấu trúc là "fascinated by" không phải "fascinated in"</li>
+</ul>
+<p class="font-bold text-sky-700">💡 Mẹo ghi nhớ:</p>
+<p><b>interested IN</b> | <b>excited ABOUT</b> | <b>fascinated BY</b> | <b>curious ABOUT</b></p>
+</div>`
+      },
+      {
+        id:15, type:"mcq",
+        stem:"I ______ an appointment with the dentist at 2.00 p.m tomorrow.",
+        options:["A. have","B. had","C. am having","D. am going to have"],
+        correct:3,
+        explain:`<div class="space-y-3">
+<p><span class="tag bg-green-100 text-green-700">✅ Đáp án: D. am going to have</span></p>
+<p class="font-bold text-sky-700">🧩 Cấu trúc thì:</p>
+<p><b>"I have an appointment"</b> = Tôi đã đặt lịch hẹn</p>
+<p>Khi nói về cuộc hẹn đã được sắp xếp sẵn → dùng <b>thì hiện tại đơn</b></p>
+<p class="font-bold text-sky-700">📚 Khi nào dùng mỗi thì:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>have (present simple)</b> = hẹn đã được xếp sẵn ✅</li>
+<li><b>am having (present continuous)</b> = đang có cuộc hẹn (hiếm dùng)</li>
+<li><b>am going to have</b> = định sẽ có (chưa quy định chắc chắn)</li>
+</ul>
+<p class="font-bold text-sky-700">❌ Giải thích chi tiết:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>B. had</b> → thì quá khứ → sai thời gian (hôm mai chưa xảy ra)</li>
+<li><b>C. am having</b> → mang ý nghĩa "đang có" (hiếm dùng) → không phù hợp ngữ cảnh</li>
+<li><b>D. am going to have</b> → ý định tương lai, nhưng "an appointment" đã được sắp xếp → sai nuance</li>
+</ul>
+<p class="font-bold text-sky-700">💡 Mẹo:</p>
+<p>Với các cuộc hẹn/sự kiện <b>đã được xắp xếp sẵn</b> → dùng <b>present simple</b></p>
+<p>Ví dụ: "The train leaves at 9 a.m.", "The meeting is at 3 p.m."</p>
+</div>`
+      },
+      {
+        id:16, type:"mcq",
+        stem:"He is friendly ______ the fact that he's very famous.",
+        options:["A. despite","B. although","C. because","D. in spite"],
+        correct:0,
+        explain:`<div class="space-y-3">
+<p><span class="tag bg-green-100 text-green-700">✅ Đáp án: A. despite</span></p>
+<p class="font-bold text-sky-700">🧩 Cấu trúc:</p>
+<p><b>"despite + N/V-ing + , S + V"</b> → Despite (mặc dù) = despite the fact that</p>
+<p class="font-bold text-sky-700">📚 Phân tích:</p>
+<p>"He is friendly" (thân thiện) ↔ "he's very famous" (nổi tiếng) = hai mặt trái ngược</p>
+<p>→ Cần liên từ nhượng bộ</p>
+<p class="font-bold text-sky-700">❌ Giải thích chi tiết:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>B. although</b> → "although the fact that" sai cấu trúc (dùng "although + S + V")</li>
+<li><b>C. because</b> → chỉ nguyên nhân, sai logic (vì nổi tiếng nên thân thiện?)</li>
+<li><b>D. in spite</b> → "in spite" riêng sai → phải là "in spite of"</li>
+</ul>
+<p class="font-bold text-sky-700">💡 Mẹo:</p>
+<p><b>despite the fact that / in spite of the fact that</b> = cấu trúc chuẩn chỉ nhượng bộ với danh từ</p>
+</div>`
+      },
+      {
+        id:17, type:"mcq",
+        stem:"I am ______ of watching documentary films.",
+        options:["A. happy","B. surprised","C. keen","D. bored"],
+        correct:3,
+        explain:`<div class="space-y-3">
+<p><span class="tag bg-green-100 text-green-700">✅ Đáp án: D. bored</span></p>
+<p class="font-bold text-sky-700">🧩 Cấu trúc + Collocation:</p>
+<p><b>"be bored of + N/V-ing"</b> = chán nản, mệt mỏi với cái gì</p>
+<p class="font-bold text-sky-700">📚 Phân tích câu - Ý nghĩa ngữ cảnh:</p>
+<p>Câu hỏi: "I am ______ of watching documentary films" (Tôi là ___ xem phim tài liệu)</p>
+<p>Dấu hiệu: <b>"of watching"</b> → cấu trúc "be + tính từ + of + V-ing"</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>happy OF</b> → không phải collocation chuẩn (phải là "happy ABOUT/WITH")</li>
+<li><b>surprised OF</b> → sai (phải là "surprised AT/BY")</li>
+<li><b>keen ON/ABOUT</b> → "of" không dùng được (phải là "keen ON")</li>
+<li><b>bored OF</b> → <b>Đúng!</b> Collocation chính thức (be bored of sth)</li>
+</ul>
+<p class="font-bold text-sky-700">📖 So sánh các tính từ:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>A. happy</b> = vui vẻ → "happy about/with something" ✗ (không "of")</li>
+<li><b>B. surprised</b> = ngạc nhiên → "surprised at/by something" ✗ (không "of")</li>
+<li><b>C. keen</b> = say mê, thích → "keen on/about something" ✗ (không "of")</li>
+<li><b>D. bored</b> = chán, mệt mỏi → <b>"bored of something"</b> ✅</li>
+</ul>
+<p class="font-bold text-sky-700">📚 Ý nghĩa từng đáp án:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li>"I am happy of watching..." ❌ → ý nghĩa lạ, không dùng trong tiếng Anh</li>
+<li>"I am surprised of watching..." ❌ → sai collocation</li>
+<li>"I am keen of watching..." ❌ → phải là "keen ON", không "OF"</li>
+<li>"I am bored of watching..." ✅ → Đúng! Ý: Tôi chán xem phim tài liệu</li>
+</ul>
+<p class="font-bold text-pink-500">⚠️ Lỗi thường gặp:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li>Nhầm "keen" với "bored" vì cả hai có thể theo sau "be" + preposition</li>
+<li>Quên rằng "happy" không dùng "of" mà dùng "about/with"</li>
+<li>Không biết "bored of" là collocation chuẩn</li>
+</ul>
+<p class="font-bold text-sky-700">💡 Mẹo ghi nhớ collocation:</p>
+<p><b>bored OF</b> | <b>keen ON/ABOUT</b> | <b>happy ABOUT/WITH</b> | <b>surprised AT/BY</b></p>
+</div>`
+      },
+      {
+        id:18, type:"mcq",
+        stem:"______ the bad weather, we still went shopping.",
+        options:["A. In spite of","B. Although","C. Despite of","D. Therefore"],
+        correct:0,
+        explain:`<div class="space-y-3">
+<p><span class="tag bg-green-100 text-green-700">✅ Đáp án: A. In spite of</span></p>
+<p class="font-bold text-sky-700">🧩 Cấu trúc:</p>
+<p><b>"In spite of + N"</b> = Despite (mặc dù) + danh từ</p>
+<p>Công thức: In spite of + the bad weather, we still went shopping</p>
+<p class="font-bold text-sky-700">📚 Phân tích:</p>
+<p>Câu có 2 mệnh đề trái ngược: thời tiết xấu ↔ vẫn đi mua sắm → nhượng bộ</p>
+<p class="font-bold text-sky-700">❌ Giải thích chi tiết:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>B. Although</b> → "Although the bad weather" sai cấu trúc → phải là "Although it was bad weather" (S+V)</li>
+<li><b>C. Despite of</b> → sai → phải là "Despite" hoặc "In spite of" (không có "despite of")</li>
+<li><b>D. Therefore</b> → chỉ kết quả, không nhượng bộ → sai logic</li>
+</ul>
+<p class="font-bold text-sky-700">💡 Mẹo phân biệt:</p>
+<p><b>Although + S + V</b> | <b>Despite/In spite of + N/V-ing</b></p>
+</div>`
+      },
+      {
+        id:19, type:"mcq",
+        stem:"Children are often ______ about receiving lucky money on Tet holiday.",
+        options:["A. keen","B. excited","C. sad","D. angry"],
+        correct:1,
+        explain:`<div class="space-y-3">
+<p><span class="tag bg-green-100 text-green-700">✅ Đáp án: B. excited</span></p>
+<p class="font-bold text-sky-700">🧩 Cấu trúc + Collocation:</p>
+<p><b>"be excited about + something"</b> = phấn khích, hào hứng về</p>
+<p class="font-bold text-sky-700">📚 Phân tích ngữ cảnh:</p>
+<p>Nhận tiền lì xì là sự kiện vui vẻ → cần tính từ chỉ cảm xúc tích cực</p>
+<p class="font-bold text-sky-700">❌ Giải thích chi tiết:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>A. keen</b> → "keen about" có thể dùng nhưng ý nghĩa là "say mê" → yếu hơn "excited"</li>
+<li><b>C. sad</b> → cảm xúc âm tính → nhận tiền không buồn</li>
+<li><b>D. angry</b> → cảm xúc phẫn nộ → không hợp logic</li>
+</ul>
+<p class="font-bold text-sky-700">💡 Mẹo:</p>
+<p>Receiving money → <b>excited, happy, thrilled, delighted</b> (các cảm xúc dương tính)</p>
+</div>`
+      },
+      {
+        id:20, type:"mcq",
+        stem:"It is cloudy. I think it ________. You should bring an umbrella.",
+        options:["A. rain","B. rains","C. is raining","D. is going to rain"],
+        correct:3,
+        explain:`<div class="space-y-3">
+<p><span class="tag bg-green-100 text-green-700">✅ Đáp án: D. is going to rain</span></p>
+<p class="font-bold text-sky-700">🧩 Cấu trúc thì:</p>
+<p><b>"is going to + V"</b> = dự báo tương lai dựa trên hiện tại rõ ràng</p>
+<p>Ngữ cảnh: Trời âm u (hiện tại) → dự báo sẽ mưa (tương lai gần)</p>
+<p class="font-bold text-sky-700">📚 Khi nào dùng mỗi thì:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>is going to rain</b> = dự báo dựa trên bằng chứng hiện tại ✅</li>
+<li><b>will rain</b> = quyết định tức thì (không hợp)</li>
+<li><b>is raining</b> = đang mưa (bây giờ)</li>
+</ul>
+<p class="font-bold text-sky-700">❌ Giải thích chi tiết:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>A. rain</b> → động từ nguyên thể → sai cấu trúc</li>
+<li><b>B. rains</b> → thì hiện tại đơn → sự vật hiển nhiên (không dự báo)</li>
+<li><b>C. is raining</b> → đang mưa → nhưng bây giờ chưa mưa (chỉ âm u)</li>
+</ul>
+<p class="font-bold text-sky-700">💡 Mẹo:</p>
+<p><b>Thấy bằng chứng/tín hiệu hiện tại</b> (Trời âm u) → dùng <b>"is going to"</b> (dự báo)</p>
+</div>`
+      },
+      {
+        id:21, type:"mcq",
+        stem:"You ______ the Maths club. It will help you study algebra.",
+        options:["A. should not join","B. should join","C. not join","D. will not join"],
+        correct:1,
+        explain:`<div class="space-y-3">
+<p><span class="tag bg-green-100 text-green-700">✅ Đáp án: B. should join</span></p>
+<p class="font-bold text-sky-700">🧩 Cấu trúc - Modal Verb:</p>
+<p><b>"should + V"</b> = nên (lời khuyên, gợi ý)</p>
+<p>Ngữ cảnh: Ai đó khuyên bạn nên tham gia câu lạc bộ toán</p>
+<p class="font-bold text-sky-700">📚 Giải thích các modal:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>should</b> = nên (lời khuyên tích cực)</li>
+<li><b>should not</b> = không nên (lời khuyên tiêu cực)</li>
+<li><b>will</b> = sẽ (tương lai đơn)</li>
+<li><b>must</b> = phải (bắt buộc)</li>
+</ul>
+<p class="font-bold text-sky-700">❌ Giải thích chi tiết:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>A. should not join</b> → nghĩa ngược (không nên tham gia) → trái logic với "It will help you"</li>
+<li><b>C. not join</b> → sai cấu trúc (thiếu modal verb)</li>
+<li><b>D. will not join</b> → sẽ không tham gia → là quyết định, không phải lời khuyên</li>
+</ul>
+<p class="font-bold text-sky-700">💡 Mẹo:</p>
+<p>Lời khuyên tích cực → <b>"You should..."</b> | Cảnh báo → <b>"You should not..."</b></p>
+</div>`
+      },
+      {
+        id:22, type:"mcq",
+        stem:"<b>Customer:</b> \"Can I try it on, please?\"<br><b>Shop assistant:</b> \"________\"",
+        options:["A. Thank you.","B. Sure, the changing rooms are over there.","C. Here you are.","D. You're welcome."],
+        correct:1,
+        explain:`<div class="space-y-3">
+<p><span class="tag bg-green-100 text-green-700">✅ Đáp án: B. Sure, the changing rooms are over there.</span></p>
+<p class="font-bold text-sky-700">🧩 Cấu trúc hội thoại:</p>
+<p><b>Customer:</b> "Can I try it on?" = Tôi có thể mặc thử không?</p>
+<p><b>Shop assistant:</b> Cần trả lời đồng ý + chỉ dẫn nơi thay đồ</p>
+<p class="font-bold text-sky-700">📚 Phân tích câu trả lời:</p>
+<p>"Sure" (được chứ) + "the changing rooms are over there" (phòng thay đồ ở đó)</p>
+<p>→ Câu trả lời hoàn hảo!</p>
+<p class="font-bold text-sky-700">❌ Giải thích chi tiết:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>A. Thank you</b> → khách nhân viên cảm ơn → sai (nhân viên không cảm ơn khách)</li>
+<li><b>C. Here you are</b> → dùng khi đưa vật cho ai → không phù hợp (đang nói về phòng thay đồ)</li>
+<li><b>D. You're welcome</b> → câu trả lời khi ai đó cảm ơn → không hợp ngữ cảnh</li>
+</ul>
+<p class="font-bold text-sky-700">💡 Mẹo hội thoại:</p>
+<p>"Can I try it on?" → <b>"Sure, the changing room is..."</b> (hướng dẫn)</p>
+</div>`
+      },
+      {
+        id:23, type:"mcq",
+        stem:"<b>Shop assistant:</b> \"Can I help you?\"<br><b>Customer:</b> \"________\"",
+        options:["A. Sure. I'm looking for some jeans.","B. They're too big.","C. Never mind.","D. We have to write a paragraph about our city."],
+        correct:0,
+        explain:`<div class="space-y-3">
+<p><span class="tag bg-green-100 text-green-700">✅ Đáp án: A. Sure. I'm looking for some jeans.</span></p>
+<p class="font-bold text-sky-700">🧩 Cấu trúc hội thoại:</p>
+<p><b>Shop assistant:</b> "Can I help you?" = Tôi có thể giúp bạn không?</p>
+<p><b>Customer:</b> Cần trả lời nêu nhu cầu mua sắm</p>
+<p class="font-bold text-sky-700">📚 Phân tích câu trả lời:</p>
+<p>"Sure" (được) + "I'm looking for some jeans" (Tôi đang tìm quần jean)</p>
+<p>→ Câu trả lời tự nhiên và phù hợp!</p>
+<p class="font-bold text-sky-700">❌ Giải thích chi tiết:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>B. They're too big</b> → phàn nàn hàng → không trả lời yêu cầu giúp đỡ</li>
+<li><b>C. Never mind</b> → từ chối → không hợp (cửa hàng vẫn muốn mua)</li>
+<li><b>D. We have to write a paragraph about our city</b> → bất liên quan hoàn toàn → sai ngữ cảnh</li>
+</ul>
+<p class="font-bold text-sky-700">💡 Mẹo hội thoại:</p>
+<p>"Can I help you?" → <b>"Yes, I'm looking for..."</b> (nêu nhu cầu)</p>
+</div>`
+      },
+      {
+        id:24, type:"mcq",
+        stem:"Valentine's Day <b>takes place</b> on February 14th.",
+        options:["A. occurs","B. organizes","C. offers","D. performs"],
+        correct:0,
+        explain:`<div class="space-y-3">
+<p><span class="tag bg-green-100 text-green-700">✅ Đáp án: A. occurs</span></p>
+<p class="font-bold text-sky-700">📚 Giải thích từ vựng - Từ đồng nghĩa:</p>
+<p><b>"take place"</b> = <b>"occur"</b> = xảy ra, diễn ra (sự kiện)</p>
+<p class="font-bold text-sky-700">📚 Chi tiết các từ:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>occurs</b> = xảy ra, diễn ra (sự kiện, hiện tượng) ✅ GẦN NHẤT</li>
+<li><b>organizes</b> = tổ chức → "someone organizes" (có chủ thể tổ chức)</li>
+<li><b>offers</b> = đề nghị, cung cấp → không phù hợp</li>
+<li><b>performs</b> = thực hiện, biểu diễn → "someone performs"</li>
+</ul>
+<p class="font-bold text-sky-700">🧩 Phân tích:</p>
+<p>"take place" = một sự kiện xảy ra tự động</p>
+<p>"occurs" = có cùng ý nghĩa (sự kiện xảy ra)</p>
+<p class="font-bold text-sky-700">❌ Giải thích chi tiết:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>B. organizes</b> → cần chủ thể (Someone organizes Valentine's Day) → không đúng</li>
+<li><b>C. offers</b> → cung cấp → không có nghĩa "xảy ra"</li>
+<li><b>D. performs</b> → biểu diễn → không phù hợp với sự kiện</li>
+</ul>
+<p class="font-bold text-sky-700">💡 Mẹo:</p>
+<p><b>"take place" ≈ "occur"</b> (sự kiện xảy ra tự động, không cần chủ thể)</p>
+</div>`
+      },
+      {
+        id:25, type:"mcq",
+        stem:"Some students might find historical monuments <b>boring</b>.",
+        options:["A. traditional","B. challenging","C. exciting","D. delighted"],
+        correct:2,
+        explain:`<div class="space-y-3">
+<p><span class="tag bg-green-100 text-green-700">✅ Đáp án: C. exciting</span></p>
+<p class="font-bold text-sky-700">📚 Giải thích từ vựng - Từ trái ngược (OPPOSITE):</p>
+<p><b>"boring"</b> (chán) ↔ <b>"exciting"</b> (thú vị)</p>
+<p>Hai từ này là trái ngược nhất về ý nghĩa!</p>
+<p class="font-bold text-sky-700">📚 Chi tiết các từ:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>traditional</b> = truyền thống → không liên quan (không phải trái ngược)</li>
+<li><b>challenging</b> = đòi hỏi thử thách → không phải trái ngược với "boring"</li>
+<li><b>exciting</b> = thú vị, kích thích → <b>TRÁI NGƯỢC</b> ✅</li>
+<li><b>delighted</b> = vui mừng (cảm xúc) → không phù hợp với "monuments" (vật vô sinh)</li>
+</ul>
+<p class="font-bold text-sky-700">❌ Giải thích chi tiết:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>A. traditional</b> → là tính chất của di tích, không phải trái ngược</li>
+<li><b>B. challenging</b> → thử thách ≠ thú vị → không phải trái ngược rõ ràng</li>
+<li><b>D. delighted</b> → cảm xúc của người, không thể dùng cho "monuments"</li>
+</ul>
+<p class="font-bold text-sky-700">💡 Mẹo:</p>
+<p><b>Boring ↔ Exciting</b> (cặp trái ngược hoàn hảo về cảm xúc/quan điểm)</p>
+</div>`
+      },
+      {
+        id:26, type:"mcq",
+        stem:"<b>Mr. Ba was (A) late for (B) the meeting (C) although taking (D) a (E) taxi.</b>",
+        options:["A. was","B. for","C. although taking","D. taxi"],
+        correct:2,
+        explain:`<div class="space-y-3">
+<p><span class="tag bg-green-100 text-green-700">✅ Sai lỗi: C. although taking</span></p>
+<p class="font-bold text-sky-700">🧩 Phân tích lỗi:</p>
+<p>Cấu trúc hiện tại: "...although taking a taxi"</p>
+<p>Lỗi: <b>"although" + V-ing</b> → sai cấu trúc</p>
+<p class="font-bold text-sky-700">📚 Quy tắc:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>Although + S + V</b> = mặc dù (với mệnh đề đầy đủ)</li>
+<li><b>Despite/In spite of + N/V-ing</b> = mặc dù (với danh từ/V-ing)</li>
+</ul>
+<p class="font-bold text-sky-700">✅ Cách sửa:</p>
+<p><b>Tùy chọn 1:</b> "...although <b>he took</b> a taxi"</p>
+<p><b>Tùy chọn 2:</b> "...despite <b>taking</b> a taxi"</p>
+<p><b>Tùy chọn 3:</b> "...in spite of <b>taking</b> a taxi"</p>
+<p class="font-bold text-sky-700">❌ Giải thích các đáp án khác:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>A. was</b> → động từ phù hợp (quá khứ đơn) ✓</li>
+<li><b>B. for</b> → giới từ đúng (late for the meeting) ✓</li>
+<li><b>D. taxi</b> → danh từ đúng ✓</li>
+</ul>
+</div>`
+      },
+      {
+        id:27, type:"mcq",
+        stem:"Learning about other countries' customs and <b>tradition is</b> (C) <b>interested</b> (D) to me.",
+        options:["A. Learning","B. and","C. is interested","D. to me"],
+        correct:2,
+        explain:`<div class="space-y-3">
+<p><span class="tag bg-green-100 text-green-700">✅ Sai lỗi: C. is interested</span></p>
+<p class="font-bold text-sky-700">🧩 Phân tích lỗi:</p>
+<p>Hiện tại: "...is interested to me"</p>
+<p>Lỗi 1: <b>"interested"</b> dùng cho con người, không cho sự vật → phải dùng <b>"interesting"</b></p>
+<p>Lỗi 2: <b>"interested TO"</b> sai giới từ → phải dùng <b>"interesting FOR"</b></p>
+<p class="font-bold text-sky-700">📚 Quy tắc phân biệt:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>interested (adj.)</b> = quan tâm (con người) → "I am interested IN..."</li>
+<li><b>interesting (adj.)</b> = thú vị (sự vật/sự kiện) → "It is interesting FOR me"</li>
+</ul>
+<p class="font-bold text-sky-700">✅ Cách sửa:</p>
+<p>"Learning about other countries' customs and tradition is <b>interesting</b> <b>to</b> me."</p>
+<p class="font-bold text-sky-700">❌ Giải thích các đáp án khác:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>A. Learning</b> → chủ ngữ đúng (danh động từ) ✓</li>
+<li><b>B. and</b> → liên từ đúng (customs and tradition) ✓</li>
+<li><b>D. to me</b> → giới từ đúng (interesting to/for someone) ✓</li>
+</ul>
+</div>`
+      },
+      {
+        id:28, type:"mcq",
+        stem:"I prefer living (A) on (B) a farm <b>than</b> (C) living in a (D) city.",
+        options:["A. living","B. on","C. than","D. city"],
+        correct:2,
+        explain:`<div class="space-y-3">
+<p><span class="tag bg-green-100 text-green-700">✅ Sai lỗi: C. than</span></p>
+<p class="font-bold text-sky-700">🧩 Phân tích lỗi:</p>
+<p>Hiện tại: "I prefer living on a farm <b>than</b> living in a city"</p>
+<p>Lỗi: Với <b>"prefer"</b>, không dùng <b>"than"</b></p>
+<p class="font-bold text-sky-700">📚 Quy tắc:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>prefer + N/V-ing + TO + N/V-ing</b> = thích cái này hơn cái kia</li>
+<li><b>like + N + more + THAN + N</b> = thích... hơn</li>
+</ul>
+<p class="font-bold text-sky-700">✅ Cách sửa:</p>
+<p>"I prefer living on a farm <b>to</b> living in a city."</p>
+<p class="font-bold text-sky-700">❌ Giải thích các đáp án khác:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>A. living</b> → V-ing đúng (prefer V-ing) ✓</li>
+<li><b>B. on</b> → giới từ đúng (live on a farm) ✓</li>
+<li><b>D. city</b> → danh từ đúng ✓</li>
+</ul>
+<p class="font-bold text-sky-700">💡 Mẹo:</p>
+<p><b>prefer A TO B</b> (không phải "prefer A than B")</p>
+</div>`
+      }
+    ]
+  },
+  // SECTION C - READING
+  {
+    name:"C. READING", icon:"📖", color:"#0e7490",
+    passage:`<div class="bg-sky-50 rounded-2xl p-6 mb-5 border-l-4 border-sky-400">
+<h3 class="font-bold text-lg text-sky-900 mb-3">📖 The Rio de Janeiro Carnival – Rio de Janeiro, Brazil</h3>
+<p class="text-gray-700 leading-relaxed mb-3">Brazil's most popular and festive holiday is Carnival. In fact, many people (31) ________ Carnival one of the world's biggest celebrations. Each spring, on the Saturday before Ash Wednesday, the streets of Brazil's largest city, Rio de Janeiro, come alive (32) ________ wild parties, festivals and glamorous dances.</p>
+<p class="text-gray-700 leading-relaxed mb-3">The Samba School Parade is the highlight of the (33) ________ event. About 3,000 performers, in colourful costumes embellished with feathers, beads and thousands of sequins, dance down the parade route into the Sambadrome – a dance stadium (34) ________ for the event. Judges award a (35) ________ to the most spectacular group of dancers.</p>
+</div>`,
+    questions:[
+      {
+        id:29, type:"mcq",
+        stem:"<b>Question 29.</b> What does this sign say?<br><br><span class=\"text-sm text-gray-600 italic\">⚠️ [WARNING SIGN: Showing hazard symbol with falling objects]</span>",
+        options:["A. You mustn't enter this area because of falling objects.","B. Watch out! There may be falling objects here.","C. If you wear a hard hat you can enter this area.","D. Don't throw things because falling objects are dangerous."],
+        correct:1,
+        explain:`<div class="space-y-3">
+<p><span class="tag bg-green-100 text-green-700">✅ Đáp án: B. Watch out! There may be falling objects here.</span></p>
+<p class="font-bold text-sky-700">🔍 Phân tích biển cảnh báo:</p>
+<p>Biển báo nguy hiểm thường hiển thị cảnh báo về nguy hiểm tiềm ẩn → người phải chú ý</p>
+<p class="font-bold text-sky-700">📚 Giải thích chi tiết:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>"Watch out"</b> = hãy chú ý, cẩn thận</li>
+<li><b>"may be"</b> = có thể có (biểu thị khả năng)</li>
+<li><b>"falling objects"</b> = các vật rơi xuống</li>
+</ul>
+<p class="font-bold text-sky-700">❌ Giải thích đáp án sai:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>A.</b> "mustn't" = không được phép → quá mạnh, biển báo chỉ cảnh báo, không cấm</li>
+<li><b>C.</b> Đề cập đến mũ bảo hiểm → biển báo không nói như vậy</li>
+<li><b>D.</b> "Don't throw" = không được ném → đây là lệnh, không phải cảnh báo</li>
+</ul>
+</div>`
+      },
+      {
+        id:30, type:"mcq",
+        stem:"<b>Question 30.</b> What does the notice say?<br><br><span class=\"text-sm text-gray-600\">e-shop temporary close Dec 8th - Jan 2nd. Place an order by Dec 7th to receive your holiday gifts before Christmas</span>",
+        options:["A. You need to order no later than 7th to receive holiday gifts.","B. You need to order from Dec 8th-Jan 2nd.","C. e-shop doesn't open until Dec 7th.","D. e-shop closes down after Dec 7th."],
+        correct:0,
+        explain:`<div class="space-y-3">
+<p><span class="tag bg-green-100 text-green-700">✅ Đáp án: A. You need to order no later than 7th to receive holiday gifts.</span></p>
+<p class="font-bold text-sky-700">🔍 Trích từ thông báo:</p>
+<p class="bg-yellow-50 p-3 rounded-xl border-l-4 border-yellow-400">"e-shop temporary close Dec 8th - Jan 2nd. <b>Place an order by Dec 7th</b> to receive your holiday gifts before Christmas"</p>
+<p class="font-bold text-sky-700">📚 Giải thích chi tiết:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>"by Dec 7th"</b> = cho đến ngày 7 tháng 12 (không muộn hơn)</li>
+<li><b>"no later than"</b> = không muộn hơn → nghĩa tương tự</li>
+<li><b>"receive... before Christmas"</b> = nhận trước Giáng sinh</li>
+</ul>
+<p class="font-bold text-sky-700">❌ Giải thích đáp án sai:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>B.</b> Đặt hàng từ 8/12-2/1 → sai, đó là ngày cửa hàng đóng cửa</li>
+<li><b>C.</b> Không mở cho đến 7/12 → sai, cửa hàng mở bình thường trước 7/12</li>
+<li><b>D.</b> Đóng cửa sau 7/12 → đúng về timing nhưng không nêu được yêu cầu đặt hàng</li>
+</ul>
+<p class="font-bold text-sky-700">💡 Mẹo:</p>
+<p><b>"by + date"</b> = cho đến ngày đó (bao gồm ngày đó)</p>
+</div>`
+      },
+      {
+        id:31, type:"mcq",
+        stem:"<b>Question 31.</b> A. consider  B. parade  C. believe  D. hope",
+        options:["A. consider","B. parade","C. believe","D. hope"],
+        correct:0,
+        explain:`<div class="space-y-3">
+<p><span class="tag bg-green-100 text-green-700">✅ Đáp án: A. consider</span></p>
+<p class="font-bold text-sky-700">📖 Trích nguyên văn - Câu hỏi 31:</p>
+<p class="bg-yellow-50 p-3 rounded-xl border-l-4 border-yellow-400">"Brazil's most popular and festive holiday is Carnival. In fact, many people <b>consider</b> Carnival one of the world's biggest celebrations."</p>
+<p class="font-bold text-sky-700">📚 Giải thích chi tiết:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>"consider"</b> = xem xét, coi là → cấu trúc "consider + O + N/adj" = coi ai/cái gì là</li>
+<li><b>"many people consider Carnival one of..."</b> = nhiều người coi Carnival là một trong những...</li>
+</ul>
+<p class="font-bold text-sky-700">🧩 Cấu trúc ngữ pháp:</p>
+<p><b>"consider + object + complement"</b> = coi (ai/cái gì) là (gì)</p>
+<p>Ví dụ: "I consider him a friend" = Tôi coi anh ấy là bạn</p>
+<p class="font-bold text-sky-700">❌ Giải thích chi tiết các đáp án sai:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>B. parade</b> → danh từ/động từ (diễu hành) → "people parade Carnival" sai cấu trúc</li>
+<li><b>C. believe</b> → "believe + in/that" → "many people believe Carnival" sai (thiếu "in" hoặc "that")</li>
+<li><b>D. hope</b> → "hope + V/that" → "hope Carnival is..." → không hợp ý nghĩa (hy vọng ≠ xem xét)</li>
+</ul>
+<p class="font-bold text-sky-700">💡 Mẹo:</p>
+<p><b>"consider + O + N/adj"</b> = collocation đặc biệt (coi, xem như)</p>
+</div>`
+      },
+      {
+        id:32, type:"mcq",
+        stem:"<b>Question 32.</b> A. of  B. in  C. with  D. at",
+        options:["A. of","B. in","C. with","D. at"],
+        correct:2,
+        explain:`<div class="space-y-3">
+<p><span class="tag bg-green-100 text-green-700">✅ Đáp án: C. with</span></p>
+<p class="font-bold text-sky-700">📖 Trích nguyên văn - Câu hỏi 32:</p>
+<p class="bg-yellow-50 p-3 rounded-xl border-l-4 border-yellow-400">"...the streets of Rio de Janeiro, come alive <b>with</b> wild parties, festivals and glamorous dances."</p>
+<p class="font-bold text-sky-700">📚 Giải thích chi tiết:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>"come alive with"</b> = trở nên sôi động, tràn ngập với</li>
+<li><b>Come alive</b> = trở nên sôi động, sống động</li>
+<li><b>With</b> = cùng với, tràn ngập với (chỉ cái gì làm nó sôi động)</li>
+</ul>
+<p class="font-bold text-sky-700">🧩 Cấu trúc collocation:</p>
+<p><b>"come alive with + sự vật"</b> = tràn ngập với</p>
+<p>Ví dụ: "The city came alive with people" = Thành phố tràn ngập con người</p>
+<p class="font-bold text-sky-700">❌ Giải thích chi tiết các đáp án sai:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>A. of</b> → "come alive of" không phải cấu trúc chuẩn</li>
+<li><b>B. in</b> → "come alive in" = trở nên sôi động ở (nơi chốn), không phải chứa đựng</li>
+<li><b>D. at</b> → "come alive at" = sôi động ở (thời gian) → không phù hợp</li>
+</ul>
+<p class="font-bold text-sky-700">💡 Mẹo:</p>
+<p><b>"come alive WITH"</b> = tràn ngập, đầy đủ cái gì</p>
+</div>`
+      },
+      {
+        id:33, type:"mcq",
+        stem:"<b>Question 33.</b> A. four days  B. four-days  C. fourth day  D. four-day",
+        options:["A. four days","B. four-days","C. fourth day","D. four-day"],
+        correct:3,
+        explain:`<div class="space-y-3">
+<p><span class="tag bg-green-100 text-green-700">✅ Đáp án: D. four-day</span></p>
+<p class="font-bold text-sky-700">📖 Trích nguyên văn - Câu hỏi 33:</p>
+<p class="bg-yellow-50 p-3 rounded-xl border-l-4 border-yellow-400">"The Samba School Parade is the highlight of the <b>four-day</b> event."</p>
+<p class="font-bold text-sky-700">📚 Giải thích chi tiết:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>"four-day event"</b> = sự kiện kéo dài 4 ngày</li>
+<li><b>four-day</b> = tính từ ghép (hyphenated adjective), bổ ngữ cho danh từ "event"</li>
+</ul>
+<p class="font-bold text-sky-700">🧩 Quy tắc tính từ ghép (Hyphenated Adjectives):</p>
+<p><b>"Number + noun + hyphen + noun"</b> khi đặt trước danh từ</p>
+<p>Ví dụ: "a five-year-old boy" = một cậu bé 5 tuổi</p>
+<p class="font-bold text-sky-700">❌ Giải thích chi tiết các đáp án sai:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>A. four days</b> → danh từ cộng → "the four days event" sai, không bổ ngữ cho "event"</li>
+<li><b>B. four-days</b> → "days" không nên dùng số nhiều trong tính từ ghép → sai</li>
+<li><b>C. fourth day</b> → ordinal adjective (ngày thứ tư) → ý nghĩa sai (không phải 4 ngày)</li>
+</ul>
+<p class="font-bold text-sky-700">💡 Mẹo:</p>
+<p><b>"number + singular noun + hyphen"</b> = tính từ ghép | <b>"four-day event"</b> không "four-days"</p>
+</div>`
+      },
+      {
+        id:34, type:"mcq",
+        stem:"<b>Question 34.</b> A. build  B. built  C. to build  D. building",
+        options:["A. build","B. built","C. to build","D. building"],
+        correct:1,
+        explain:`<div class="space-y-3">
+<p><span class="tag bg-green-100 text-green-700">✅ Đáp án: B. built</span></p>
+<p class="font-bold text-sky-700">📖 Trích nguyên văn - Câu hỏi 34:</p>
+<p class="bg-yellow-50 p-3 rounded-xl border-l-4 border-yellow-400">"About 3,000 performers, in colourful costumes embellished with feathers, beads and thousands of sequins, dance down the parade route into the Sambadrome – a dance stadium <b>built</b> for the event."</p>
+<p class="font-bold text-sky-700">📚 Giải thích chi tiết:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>"a dance stadium built for the event"</b> = một sân khấu nhảy được xây dựng cho sự kiện</li>
+<li><b>built</b> = V3 (quá khứ phân từ), dùng trong cấu trúc "N + V3" (tính từ đặt sau danh từ)</li>
+</ul>
+<p class="font-bold text-sky-700">🧩 Cấu trúc:</p>
+<p><b>"N + V3"</b> = danh từ + quá khứ phân từ (describing a past action/state)</p>
+<p>Ví dụ: "a house built in 2020", "water filtered from the river"</p>
+<p class="font-bold text-sky-700">❌ Giải thích chi tiết các đáp án sai:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>A. build</b> → thể hiện động từ, không thể dùng ở vị trí này (thiếu ed)</li>
+<li><b>C. to build</b> → động từ nguyên thể, không hợp cấu trúc</li>
+<li><b>D. building</b> → hiện tại phân từ, có ý "đang xây", không đúng logic (sân đã hoàn thành)</li>
+</ul>
+<p class="font-bold text-sky-700">💡 Mẹo:</p>
+<p><b>"a stadium built"</b> = sân vận động được xây (hành động hoàn tất) | <b>"a stadium building"</b> = sân đang xây (hành động chưa hoàn tất)</p>
+</div>`
+      },
+      {
+        id:35, type:"mcq",
+        stem:"<b>Question 35.</b> A. prize  B. price  C. respect  D. result",
+        options:["A. prize","B. price","C. respect","D. result"],
+        correct:0,
+        explain:`<div class="space-y-3">
+<p><span class="tag bg-green-100 text-green-700">✅ Đáp án: A. prize</span></p>
+<p class="font-bold text-sky-700">📖 Trích nguyên văn - Câu hỏi 35:</p>
+<p class="bg-yellow-50 p-3 rounded-xl border-l-4 border-yellow-400">"Judges award a <b>prize</b> to the most spectacular group of dancers."</p>
+<p class="font-bold text-sky-700">📚 Giải thích chi tiết:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>"award a prize"</b> = trao giải thưởng</li>
+<li><b>prize</b> = giải thưởng (vật thưởng hoặc tiền thưởng)</li>
+</ul>
+<p class="font-bold text-sky-700">🧩 Collocation:</p>
+<p><b>"award + prize/medal/trophy"</b> = trao, phát thưởng</p>
+<p class="font-bold text-sky-700">❌ Giải thích chi tiết các đáp án sai:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>B. price</b> → giá cả (to buy something) → "award a price" sai hoàn toàn</li>
+<li><b>C. respect</b> → sự tôn trọng → "award respect" rất ít dùng → collocation sai</li>
+<li><b>D. result</b> → kết quả → "award a result" sai cấu trúc</li>
+</ul>
+<p class="font-bold text-sky-700">💡 Mẹo phân biệt:</p>
+<p><b>prize</b> = giải thưởng (trao cho chiến thắng) | <b>price</b> = giá cả (tiền mua)</p>
+</div>`
+      },
+      {
+        id:36, type:"mcq",
+        stem:"<b>📖 Celebrations in Britain</b><br><br>People in Britain celebrate birthdays, Christmas and Easter like people in most Western countries. But some celebrations are particularly British. Here are a few:<br><br>1. Pancake Tuesday: British people celebrate this day by making and eating pancakes. There are also pancake races for children, a race where you have to run and throw a pancake in the air from a frying pan at the same time. Pancake Tuesday is just before Easter.<br><br>2. May Day: This day celebrates the end of the cold weather and the beginning of the warm, sunny weather. The first Monday of May is a Bank Holiday, and lots of people go to the beach or spend a weekend away. In some parts of the country, especially in the countryside, people dance around a Maypole.<br><br>3. Bonfire Night: \"Remember, remember, the fifth of November\" is a popular refrain. On the 5th of November 400 years ago a group of people tried to blow up the English parliament, but they were caught before they could carry out their plan. People all around Britain today make big fires and burn a sort of scarecrow that represents Guy Fawkes, the leader of the conspiracy. There are also firework displays to watch and baked potatoes or warm soup to eat.<br><br>4. Notting Hill Carnival: The Notting Hill Carnival is a festival with reggae music, colourful carnival parades and typical food and drink from the Caribbean. It takes place in London, in an area called Notting Hill, at the end of summer.<br><br><b>Question 36. Which celebration takes place in the winter?</b>",
+        options:["A. May Day","B. Bonfire Night","C. Pancake Tuesday","D. Notting Hill Carnival"],
+        correct:1,
+        explain:`<div class="space-y-3">
+<p><span class="tag bg-green-100 text-green-700">✅ Đáp án: B. Bonfire Night</span></p>
+<p class="font-bold text-sky-700">📖 Trích nguyên văn - Câu 36 (Bonfire Night - Đoạn 3):</p>
+<p class="bg-yellow-50 p-3 rounded-xl border-l-4 border-yellow-400">"\"Remember, remember, the fifth of November\" is a popular refrain. On the 5th of November 400 years ago a group of people tried to blow up the English parliament... People all around Britain today make big fires and burn a sort of scarecrow that represents Guy Fawkes, the leader of the conspiracy. There are also firework displays to watch and baked potatoes or warm soup to eat."</p>
+<p class="font-bold text-sky-700">📚 Giải thích chi tiết:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>"5th of November"</b> = 5 tháng 11 → mùa đông (winter = 21/12 - 20/3 ở bán cầu Bắc, nhưng 5/11 vẫn được coi là mùa đông sớm)</li>
+<li><b>Bonfire Night</b> = lễ đốt lửa, diễn ra vào 5/11 → mùa đông</li>
+</ul>
+<p class="font-bold text-sky-700">📚 Kiểm tra các lựa chọn khác:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>A. May Day</b> → "The first Monday of May" = mùa hè (tháng 5)</li>
+<li><b>C. Pancake Tuesday</b> → "just before Easter" = mùa xuân (tháng 4)</li>
+<li><b>D. Notting Hill Carnival</b> → "at the end of summer" = cuối hè (tháng 8-9)</li>
+</ul>
+<p class="font-bold text-sky-700">❌ Giải thích các đáp án sai:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>A, C, D</b> → tất cả đều diễn ra vào mùa xuân, hè, hoặc cuối hè → không phải mùa đông</li>
+</ul>
+<p class="font-bold text-sky-700">💡 Mẹo:</p>
+<p>Nhớ ngày tháng: <b>Bonfire Night = 5/11 = Mùa đông</b></p>
+</div>`
+      },
+      {
+        id:37, type:"mcq",
+        stem:"<b>📖 Celebrations in Britain</b><br><br>People in Britain celebrate birthdays, Christmas and Easter like people in most Western countries. But some celebrations are particularly British. Here are a few:<br><br>1. Pancake Tuesday: British people celebrate this day by making and eating pancakes. There are also pancake races for children, a race where you have to run and throw a pancake in the air from a frying pan at the same time. Pancake Tuesday is just before Easter.<br><br>2. May Day: This day celebrates the end of the cold weather and the beginning of the warm, sunny weather. The first Monday of May is a Bank Holiday, and lots of people go to the beach or spend a weekend away. In some parts of the country, especially in the countryside, people dance around a Maypole.<br><br>3. Bonfire Night: \"Remember, remember, the fifth of November\" is a popular refrain. On the 5th of November 400 years ago a group of people tried to blow up the English parliament, but they were caught before they could carry out their plan. People all around Britain today make big fires and burn a sort of scarecrow that represents Guy Fawkes, the leader of the conspiracy. There are also firework displays to watch and baked potatoes or warm soup to eat.<br><br>4. Notting Hill Carnival: The Notting Hill Carnival is a festival with reggae music, colourful carnival parades and typical food and drink from the Caribbean. It takes place in London, in an area called Notting Hill, at the end of summer.<br><br><b>Question 37. Which three paragraphs mention food?</b>",
+        options:["A. 1, 3, 4","B. 2, 3, 4","C. 1, 2, 4","D. 1, 2, 3"],
+        correct:0,
+        explain:`<div class="space-y-3">
+<p><span class="tag bg-green-100 text-green-700">✅ Đáp án: A. 1, 3, 4</span></p>
+<p class="font-bold text-sky-700">📖 Tìm từ "food" trong từng đoạn:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>Paragraph 1 (Pancake Tuesday)</b>: <span class="bg-yellow-50 p-1 rounded">"making and <b>eating pancakes</b>"</span> ✅ Có food</li>
+<li><b>Paragraph 2 (May Day)</b>: Không có đề cập đến ăn uống ❌</li>
+<li><b>Paragraph 3 (Bonfire Night)</b>: <span class="bg-yellow-50 p-1 rounded">"<b>baked potatoes or warm soup</b> to eat"</span> ✅ Có food</li>
+<li><b>Paragraph 4 (Notting Hill Carnival)</b>: <span class="bg-yellow-50 p-1 rounded">"typical <b>food and drink</b> from the Caribbean"</span> ✅ Có food</li>
+</ul>
+<p class="font-bold text-sky-700">📚 Giải thích chi tiết:</p>
+<p>Chỉ các đoạn 1, 3, 4 đề cập đến đồ ăn (pancakes, baked potatoes, soup, food and drink)</p>
+<p>Đoạn 2 chỉ nói về nhảy Maypole, không có thức ăn</p>
+<p class="font-bold text-sky-700">❌ Giải thích các đáp án sai:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>B. 2, 3, 4</b> → sai vì đoạn 2 không có food</li>
+<li><b>C. 1, 2, 4</b> → sai vì đoạn 2 không có food</li>
+<li><b>D. 1, 2, 3</b> → sai vì đoạn 2 không có food</li>
+</ul>
+<p class="font-bold text-sky-700">💡 Mẹo:</p>
+<p>Đọc kỹ từng đoạn, tìm từ khóa: "eat, food, pancakes, potatoes, soup, drink" = có food mention</p>
+</div>`
+      },
+      {
+        id:38, type:"mcq",
+        stem:"<b>📖 Celebrations in Britain</b><br><br>People in Britain celebrate birthdays, Christmas and Easter like people in most Western countries. But some celebrations are particularly British. Here are a few:<br><br>1. Pancake Tuesday: British people celebrate this day by making and eating pancakes. There are also pancake races for children, a race where you have to run and throw a pancake in the air from a frying pan at the same time. Pancake Tuesday is just before Easter.<br><br>2. May Day: This day celebrates the end of the cold weather and the beginning of the warm, sunny weather. The first Monday of May is a Bank Holiday, and lots of people go to the beach or spend a weekend away. In some parts of the country, especially in the countryside, people dance around a Maypole.<br><br>3. Bonfire Night: \"Remember, remember, the fifth of November\" is a popular refrain. On the 5th of November 400 years ago a group of people tried to blow up the English parliament, but they were caught before they could carry out their plan. People all around Britain today make big fires and burn a sort of scarecrow that represents Guy Fawkes, the leader of the conspiracy. There are also firework displays to watch and baked potatoes or warm soup to eat.<br><br>4. Notting Hill Carnival: The Notting Hill Carnival is a festival with reggae music, colourful carnival parades and typical food and drink from the Caribbean. It takes place in London, in an area called Notting Hill, at the end of summer.<br><br><b>Question 38. Which celebration has some kinds of sport?</b>",
+        options:["A. Pancake Day","B. May Day","C. Bonfire Night","D. Notting Hill Carnival"],
+        correct:0,
+        explain:`<div class="space-y-3">
+<p><span class="tag bg-green-100 text-green-700">✅ Đáp án: A. Pancake Day</span></p>
+<p class="font-bold text-sky-700">📖 Trích từ bài đọc - Đoạn 1 (Pancake Tuesday):</p>
+<p class="bg-yellow-50 p-3 rounded-xl border-l-4 border-yellow-400">"There are also <b>pancake races</b> for children, a race where you have to run and throw a pancake in the air from a frying pan at the same time."</p>
+<p class="font-bold text-sky-700">📚 Giải thích chi tiết:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>"pancake races"</b> = cuộc đua cổ vũ (một loại thể thao vui nhộn)</li>
+<li><b>race</b> = đua (hoạt động thể thao)</li>
+<li>Bạn phải <b>chạy</b> (run) + <b>ném pancake</b> (throw pancake) → hoạt động vận động</li>
+</ul>
+<p class="font-bold text-sky-700">❌ Kiểm tra các lựa chọn khác:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>B. May Day</b> → "people <b>dance around</b> a Maypole" = nhảy quanh cột → không phải sport chính thức</li>
+<li><b>C. Bonfire Night</b> → đốt lửa, xem pháo hoa, ăn thức ăn → không có sport</li>
+<li><b>D. Notting Hill Carnival</b> → âm nhạc reggae, diễu hành, ăn thức ăn → không có sport</li>
+</ul>
+<p class="font-bold text-sky-700">💡 Mẹo:</p>
+<p><b>"pancake races"</b> = race (đua) = thể thao vui nhộn, loại sport duy nhất được đề cập</p>
+</div>`
+      },
+      {
+        id:39, type:"mcq",
+        stem:"<b>📖 Celebrations in Britain</b><br><br>People in Britain celebrate birthdays, Christmas and Easter like people in most Western countries. But some celebrations are particularly British. Here are a few:<br><br>1. Pancake Tuesday: British people celebrate this day by making and eating pancakes. There are also pancake races for children, a race where you have to run and throw a pancake in the air from a frying pan at the same time. Pancake Tuesday is just before Easter.<br><br>2. May Day: This day celebrates the end of the cold weather and the beginning of the warm, sunny weather. The first Monday of May is a Bank Holiday, and lots of people go to the beach or spend a weekend away. In some parts of the country, especially in the countryside, people dance around a Maypole.<br><br>3. Bonfire Night: \"Remember, remember, the fifth of November\" is a popular refrain. On the 5th of November 400 years ago a group of people tried to blow up the English parliament, but they were caught before they could carry out their plan. People all around Britain today make big fires and burn a sort of scarecrow that represents Guy Fawkes, the leader of the conspiracy. There are also firework displays to watch and baked potatoes or warm soup to eat.<br><br>4. Notting Hill Carnival: The Notting Hill Carnival is a festival with reggae music, colourful carnival parades and typical food and drink from the Caribbean. It takes place in London, in an area called Notting Hill, at the end of summer.<br><br><b>Question 39. Which of the following is NOT TRUE?</b>",
+        options:["A. British people make and eat pancakes on Pancake Tuesday.","B. Easter takes place before Pancake Tuesday.","C. May Day celebrates the end of the cold weather and the beginning of the warm, sunny weather.","D. Fireworks are set off at Bonfire Night."],
+        correct:1,
+        explain:`<div class="space-y-3">
+<p><span class="tag bg-green-100 text-green-700">✅ Đáp án: B (NOT TRUE)</span></p>
+<p class="font-bold text-sky-700">📖 Trích từ bài đọc - Đoạn 1 (Pancake Tuesday):</p>
+<p class="bg-yellow-50 p-3 rounded-xl border-l-4 border-yellow-400">"British people celebrate this day by making and eating pancakes... <b>Pancake Tuesday is just before Easter</b>."</p>
+<p class="font-bold text-sky-700">📚 Giải thích chi tiết:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>"just before Easter"</b> = ngay trước Easter</li>
+<li>→ Pancake Tuesday <b>TRƯỚC</b> Easter, không phải sau</li>
+<li>→ Easter <b>KHÔNG</b> diễn ra trước Pancake Tuesday</li>
+<li>→ Câu B là SAI (NOT TRUE) ✅</li>
+</ul>
+<p class="font-bold text-sky-700">❌ Kiểm tra các câu khác:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>A. TRUE</b> → "making and eating pancakes" ✓</li>
+<li><b>C. TRUE</b> → "This day celebrates the end of the cold weather and the beginning of the warm, sunny weather" ✓</li>
+<li><b>D. TRUE</b> → "There are also firework displays to watch" ✓</li>
+</ul>
+<p class="font-bold text-sky-700">💡 Mẹo:</p>
+<p>Câu hỏi <b>"NOT TRUE"</b> = tìm câu SAI, không đúng với bài đọc</p>
+</div>`
+      },
+      {
+        id:40, type:"mcq",
+        stem:"<b>📖 Celebrations in Britain</b><br><br>People in Britain celebrate birthdays, Christmas and Easter like people in most Western countries. But some celebrations are particularly British. Here are a few:<br><br>1. Pancake Tuesday: British people celebrate this day by making and eating pancakes. There are also pancake races for children, a race where you have to run and throw a pancake in the air from a frying pan at the same time. Pancake Tuesday is just before Easter.<br><br>2. May Day: This day celebrates the end of the cold weather and the beginning of the warm, sunny weather. The first Monday of May is a Bank Holiday, and lots of people go to the beach or spend a weekend away. In some parts of the country, especially in the countryside, people dance around a Maypole.<br><br>3. Bonfire Night: \"Remember, remember, the fifth of November\" is a <span class=\"highlight-sentence\">popular refrain</span>. On the 5th of November 400 years ago a group of people tried to blow up the English parliament, but they were caught before they could carry out their plan. People all around Britain today make big fires and burn a sort of scarecrow that represents Guy Fawkes, the leader of the conspiracy. There are also firework displays to watch and baked potatoes or warm soup to eat.<br><br>4. Notting Hill Carnival: The Notting Hill Carnival is a festival with reggae music, colourful carnival parades and typical food and drink from the Caribbean. It takes place in London, in an area called Notting Hill, at the end of summer.<br><br><b>Question 40. The word \"popular\" in line 9 is closest in meaning to ________.</b>",
+        options:["A. rare","B. busy","C. common","D. noisy"],
+        correct:2,
+        explain:`<div class="space-y-3">
+<p><span class="tag bg-green-100 text-green-700">✅ Đáp án: C. common</span></p>
+<p class="font-bold text-sky-700">📖 Trích từ bài đọc - Câu 40:</p>
+<p class="bg-yellow-50 p-3 rounded-xl border-l-4 border-yellow-400">"<b>'Remember, remember, the fifth of November' is a popular refrain</b>."</p>
+<p class="font-bold text-sky-700">📚 Giải thích chi tiết từ vựng:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>"popular"</b> = phổ biến, được yêu thích nhiều</li>
+<li><b>"refrain"</b> = câu hát lặp lại, câu nói lặp lại</li>
+<li><b>"popular refrain"</b> = câu nói phổ biến, được mọi người biết</li>
+<li><b>"common"</b> = phổ biến, bình thường → từ GẦN NHẤT với "popular"</li>
+</ul>
+<p class="font-bold text-sky-700">📚 Từ đồng nghĩa:</p>
+<p><b>popular ≈ common</b> = phổ biến, được biết đến rộng rãi</p>
+<p class="font-bold text-sky-700">❌ Giải thích chi tiết các đáp án sai:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>A. rare</b> → hiếm (trái ngược với popular) ❌</li>
+<li><b>B. busy</b> → bận rộn (không liên quan) ❌</li>
+<li><b>D. noisy</b> → ồn ào (không liên quan) ❌</li>
+</ul>
+<p class="font-bold text-sky-700">💡 Mẹo:</p>
+<p><b>popular</b> (được yêu thích) ≈ <b>common</b> (phổ biến) ≠ <b>rare</b> (hiếm)</p>
+</div>`
+      }
+    ]
+  },
+  // SECTION D - WRITING
+  {
+    name:"D. WRITING", icon:"✍️", color:"#7c3aed",
+    questions:[
+      {
+        id:41, type:"rewrite",
+        stem:"<b>🎮 GAME 1: REWRITE SENTENCES</b><br><br><b>Question 41.</b> Rewrite the sentence with the same meaning:<br><b>\"It's our duty to keep the classroom clean and tidy.\"</b><br>→ Begin with: <b>We ______</b>",
+        answer:"We must keep the classroom clean and tidy",
+        alternates:["we must keep the classroom clean and tidy","we have to keep the classroom clean and tidy","we should keep the classroom clean and tidy"],
+        explain:`<div class="space-y-3">
+<p><span class="tag bg-green-100 text-green-700">✅ Đáp án: We must keep the classroom clean and tidy.</span></p>
+<p class="font-bold text-sky-700">🧩 Cấu trúc:</p>
+<p class="bg-sky-50 p-3 rounded-xl"><b>"It is our duty to + V" → "We + must/have to + V"</b></p>
+<p class="font-bold text-sky-700">📖 Phân tích chi tiết:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>"It is our duty"</b> = biểu thị nghĩa vụ → chuyển thành <b>"must"</b> hoặc <b>"have to"</b></li>
+<li>Chủ ngữ: "It" → chuyển thành "We" (người thực hiện)</li>
+<li>Động từ: "to keep" → "must keep"</li>
+<li>Tân ngữ: "the classroom clean and tidy" → giữ nguyên</li>
+</ul>
+<p class="font-bold text-sky-700">📖 Các cách viết tương đương:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>"We must keep..."</b> = chắc chắn, bắt buộc</li>
+<li><b>"We have to keep..."</b> = phải, bắt buộc</li>
+<li><b>"We should keep..."</b> = nên (khuyên nhủ)</li>
+</ul>
+<p class="font-bold text-pink-500">⚠️ Lỗi thường gặp:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li>"We are duty to keep" ❌ → sai cấu trúc</li>
+<li>"We is obligated to keep" ❌ → sai với "We" (số nhiều)</li>
+<li>"We keep to clean" ❌ → lỗi cấu trúc (phải là "keep clean" hoặc "keep tidy")</li>
+</ul>
+</div>`
+      },
+      {
+        id:42, type:"rewrite",
+        stem:"<b>Question 42.</b> Rewrite the sentence with the same meaning:<br><b>\"There are recycling bins in our apartment block. Some people still don't bother to separate plastic and paper.\"</b><br>→ Begin with: <b>Although...</b>",
+        answer:"Although there are recycling bins in our apartment block, some people still don't bother to separate plastic and paper.",
+        alternates:["although there are recycling bins in our apartment block some people still don't bother to separate plastic and paper","although recycling bins are in our apartment block some people don't bother to separate plastic and paper"],
+        explain:`<div class="space-y-3">
+<p><span class="tag bg-green-100 text-green-700">✅ Đáp án: Although there are recycling bins in our apartment block, some people still don't bother to separate plastic and paper.</span></p>
+<p class="font-bold text-sky-700">🧩 Cấu trúc:</p>
+<p class="bg-sky-50 p-3 rounded-xl"><b>Although + S + V (mệnh đề nhượng bộ), S + V (mệnh đề chính)</b></p>
+<p class="font-bold text-sky-700">📖 Phân tích chi tiết:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li>Câu gốc có 2 mệnh đề: <b>Mệnh đề 1</b> (có thùng rác tái chế) ↔ <b>Mệnh đề 2</b> (mọi người không tách rác) = <b>trái ngược</b></li>
+<li><b>"Although"</b> nối 2 mệnh đề trái ngược</li>
+<li>Mệnh đề 1: "There are recycling bins in our apartment block" → sau Although</li>
+<li>Mệnh đề 2: "some people still don't bother to separate plastic and paper" → mệnh đề chính</li>
+<li><b>"don't bother to + V"</b> = không quan tâm đến, lười không</li>
+</ul>
+<p class="font-bold text-sky-700">📖 Cấu trúc tương tự:</p>
+<p><b>"Although X, Y still Z"</b> = mặc dù X, Y vẫn Z (trái ngược)</p>
+<p class="font-bold text-pink-500">⚠️ Lỗi thường gặp:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li>"Although there are recycling bins, but some people..." ❌ → sai (không dùng "but" sau "Although")</li>
+<li>"Although recycling bins, some people..." ❌ → thiếu động từ (phải là "there are")</li>
+<li>"Although there are bins, however people..." ❌ → sai (không dùng "however" với "Although")</li>
+</ul>
+</div>`
+      },
+      {
+        id:43, type:"rewrite",
+        stem:"<b>Question 43.</b> Rewrite the sentence using <b>however</b>:<br><b>\"Electric cars are safe. But they cost a lot of electricity.\"</b><br>→ Begin with: <b>Electric cars are...</b>",
+        answer:"Electric cars are safe; however, they cost a lot of electricity.",
+        alternates:["electric cars are safe however they cost a lot of electricity","electric cars are safe. however they cost a lot of electricity","electric cars are safe, however, they cost a lot of electricity"],
+        explain:`<div class="space-y-3">
+<p><span class="tag bg-green-100 text-green-700">✅ Đáp án: Electric cars are safe; however, they cost a lot of electricity.</span></p>
+<p class="font-bold text-sky-700">🧩 Cấu trúc:</p>
+<p class="bg-sky-50 p-3 rounded-xl"><b>S + V; however, S + V</b><br>(hay: S + V. However, S + V)</p>
+<p class="font-bold text-sky-700">📖 Phân tích chi tiết:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li>Câu gốc: 2 câu độc lập liên quan: "Electric cars are safe" ↔ "they cost a lot of electricity" = trái ngược</li>
+<li><b>"however"</b> = tuy nhiên, nhưng (trạng từ liên kết, chỉ sự tương phản)</li>
+<li>Trước "however": dấu <b>;</b> (chấm phẩy) hoặc <b>.</b> (chấm)</li>
+<li>Sau "however": dấu <b>,</b> (phẩy)</li>
+</ul>
+<p class="font-bold text-sky-700">📖 So sánh "but" vs "however":</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>"but"</b> = liên từ (conjunction) → không có dấu chấm phẩy trước</li>
+<li><b>"however"</b> = trạng từ liên kết (conjunctive adverb) → cần dấu chấm phẩy trước, phẩy sau</li>
+</ul>
+<p class="font-bold text-pink-500">⚠️ Lỗi thường gặp:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li>"Electric cars are safe however they cost..." ❌ → thiếu dấu chấm phẩy trước "however"</li>
+<li>"Electric cars are safe, however they cost..." ❌ → chỉ phẩy không đủ (cần chấm phẩy)</li>
+<li>"Electric cars are safe but however they cost..." ❌ → sai (không dùng "but" + "however")</li>
+</ul>
+</div>`
+      },
+      {
+        id:44, type:"ordering",
+        stem:"<b>🎮 GAME 2: SENTENCE ORDERING</b><br><br><b>Question 44.</b> Arrange the words/phrases to make a complete sentence:<br><b>I / not / like / go / the butcher's / although / it / be / close / my house</b>",
+        words:["I","don't","like","going","to","the","butcher's","although","it's","close","to","my","house"],
+        answer:"I don't like going to the butcher's although it's close to my house",
+        explain:`<div class="space-y-3">
+<p><span class="tag bg-green-100 text-green-700">✅ Câu đúng: I don't like going to the butcher's although it's close to my house.</span></p>
+<p class="font-bold text-sky-700">🧩 Cấu trúc:</p>
+<p class="bg-sky-50 p-3 rounded-xl"><b>S + don't like + V-ing + O + Although + S + V + Adjective + to + O</b></p>
+<p class="font-bold text-sky-700">📖 Phân tích trật tự:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>Chủ ngữ:</b> "I" (tôi)</li>
+<li><b>Động từ chính:</b> "don't like" (không thích) → theo sau là V-ing</li>
+<li><b>V-ing:</b> "going" (đi) + to the butcher's (đến cửa hàng thịt)</li>
+<li><b>Liên từ nhượng bộ:</b> "although" (mặc dù) nối mệnh đề chính và mệnh đề phụ</li>
+<li><b>Mệnh đề phụ:</b> "it's close to my house" (nó ở gần nhà tôi)</li>
+</ul>
+<p class="font-bold text-sky-700">📖 Collocation + Ngữ pháp:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>"don't like + V-ing"</b> = không thích làm gì</li>
+<li><b>"go to the butcher's"</b> = đi đến cửa hàng thịt</li>
+<li><b>"Although + S + V"</b> = mặc dù (nối mệnh đề)</li>
+<li><b>"it be close to"</b> = nó ở gần</li>
+</ul>
+<p class="font-bold text-pink-500">⚠️ Lỗi thường gặp:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li>"I not like going" ❌ → phải là "I don't like" (phủ định)</li>
+<li>"I like not going" ❌ → sai cấu trúc (phủ định trong "like")</li>
+<li>"I like going to butcher" ❌ → thiếu "the" + "the butcher's"</li>
+<li>"I don't like go to" ❌ → phải là "going" (V-ing), không "go"</li>
+</ul>
+<p class="font-bold text-sky-700">💡 Mẹo:</p>
+<p><b>"don't/doesn't like + V-ing"</b> = cấu trúc chuẩn (không phải "don't like to V")</p>
+</div>`
+      },
+      {
+        id:45, type:"ordering",
+        stem:"<b>Question 45.</b> Arrange the words/phrases to make a complete sentence:<br><b>We / be / going / hold / ceremony / celebrate / the village's establishment</b>",
+        words:["We","are","going","to","hold","a","ceremony","to","celebrate","the","village's","establishment"],
+        answer:"We are going to hold a ceremony to celebrate the village's establishment",
+        explain:`<div class="space-y-3">
+<p><span class="tag bg-green-100 text-green-700">✅ Câu đúng: We are going to hold a ceremony to celebrate the village's establishment.</span></p>
+<p class="font-bold text-sky-700">🧩 Cấu trúc:</p>
+<p class="bg-sky-50 p-3 rounded-xl"><b>S + be going to + V + O + to + V (mục đích)</b></p>
+<p class="font-bold text-sky-700">📖 Phân tích trật tự:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>Chủ ngữ:</b> "We" (chúng tôi)</li>
+<li><b>Thì tương lai gần:</b> "are going to" (sắp sửa, dự định)</li>
+<li><b>Động từ:</b> "hold" (tổ chức) + "a ceremony" (một lễ kỷ niệm)</li>
+<li><b>Mục đích (to + V):</b> "to celebrate" (để kỷ niệm) + "the village's establishment" (sự thành lập của làng)</li>
+</ul>
+<p class="font-bold text-sky-700">📖 Collocation + Ngữ pháp:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li><b>"be going to + V"</b> = sắp sửa, dự định sẽ (tương lai gần)</li>
+<li><b>"hold a ceremony"</b> = tổ chức lễ kỷ niệm (collocation)</li>
+<li><b>"to celebrate + N"</b> = để kỷ niệm (mục đích)</li>
+<li><b>"the village's establishment"</b> = sự thành lập của làng</li>
+</ul>
+<p class="font-bold text-pink-500">⚠️ Lỗi thường gặp:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li>"We going to hold" ❌ → thiếu "are" (phải là "are going to")</li>
+<li>"We will hold a ceremony celebrate" ❌ → thiếu "to" (phải là "to celebrate")</li>
+<li>"We are going hold ceremony" ❌ → thiếu "to" sau "going" (phải là "going to hold")</li>
+<li>"We going hold the ceremony for celebrate" ❌ → sai cấu trúc (phải là "to celebrate")</li>
+</ul>
+<p class="font-bold text-sky-700">💡 Mẹo:</p>
+<p><b>"be going to + V"</b> = tương lai gần (ý định/dự định sắp sửa xảy ra)</p>
+<p><b>"hold + ceremony/meeting/party"</b> = collocation phổ biến</p>
+</div>`
+      }
+    ]
+  }
+];
+
+// ===== STATE =====
+let currentSection = 0;
+let currentQ = 0;
+let scores = [0,0,0,0];
+let answered = [
+  new Array(sections[0].questions.length).fill(null),
+  new Array(sections[1].questions.length).fill(null),
+  new Array(sections[2].questions.length).fill(null),
+  new Array(sections[3].questions.length).fill(null)
+];
+let orderingState = {};
+
+// ===== RENDER =====
+function switchSection(idx){
+  currentSection = idx;
+  currentQ = 0;
+  updateTabs();
+  renderQuestion();
+}
+
+function updateTabs(){
+  document.querySelectorAll('.nav-tab').forEach((t,i)=>{
+    t.classList.toggle('active', i===currentSection);
+  });
+}
+
+function renderQuestion(){
+  const sec = sections[currentSection];
+  const qs = sec.questions;
+  if(currentQ >= qs.length){ renderResults(); return; }
+  const q = qs[currentQ];
+  const total = qs.length;
+  const pct = Math.round((currentQ/total)*100);
+  const isAnswered = answered[currentSection][currentQ] !== null;
+
+  let html = `
+<div class="pop">
+  <div class="flex items-center gap-3 mb-4">
+    <span class="section-badge text-white" style="background:${sec.color}">${sec.icon} ${sec.name}</span>
+    <span class="text-sm font-bold text-gray-400">Câu ${currentQ+1}/${total}</span>
+  </div>
+  <div class="w-full bg-gray-200 rounded-full h-3 mb-5">
+    <div class="progress-fill h-3 rounded-full" style="width:${pct}%;background:linear-gradient(90deg,${sec.color},#f472b6)"></div>
+  </div>`;
+
+  // Show passage for reading section
+  if(currentSection === 2 && sec.passage){
+    html += sec.passage;
+  }
+
+  html += `<div class="bg-white rounded-2xl p-5 shadow-md border border-sky-100 mb-4">
+    <p class="text-lg font-bold text-gray-800 mb-4">❓ ${q.stem}</p>`;
+
+  if(q.type === 'mcq'){
+    html += `<div class="grid gap-3" id="optionsGrid">`;
+    q.options.forEach((opt, i) => {
+      let cls = 'btn-opt';
+      let disabled = '';
+      if(isAnswered){
+        disabled = 'disabled';
+        if(i === q.correct) cls += ' correct';
+        else if(i === answered[currentSection][currentQ] && i !== q.correct) cls += ' wrong';
+        else if(answered[currentSection][currentQ] !== null && i === q.correct) cls += ' show-correct';
+      }
+      html += `<button class="${cls}" ${disabled} onclick="selectAnswer(${i})">${opt}</button>`;
+    });
+    html += `</div>`;
+  }
+  else if(q.type === 'rewrite'){
+    html += `<div class="mt-3">
+      <input type="text" class="writing-input" id="rewriteInput" placeholder="Viết câu trả lời..." ${isAnswered?'disabled':''} value="${isAnswered?(answered[currentSection][currentQ]||''):''}" onkeydown="if(event.key==='Enter')submitRewrite()">
+      ${!isAnswered?'<button onclick="submitRewrite()" class="mt-3 px-6 py-2 rounded-xl font-bold text-white" style="background:linear-gradient(135deg,#0284c7,#f472b6)">Submit ✍️</button>':''}
+    </div>`;
+  }
+  else if(q.type === 'ordering'){
+    const key = 'ord_'+q.id;
+    if(!orderingState[key]) orderingState[key] = { available: shuffleArray([...q.words]), placed: [] };
+    const st = orderingState[key];
+    if(isAnswered){
+      html += `<div class="drop-zone mb-3 bg-gray-50">${(answered[currentSection][currentQ]||'').split(' ').map(w=>`<span class="drag-word placed">${w}</span>`).join('')}</div>`;
+    } else {
+      html += `<div class="drop-zone mb-3" id="dropZone" ondrop="dropWord(event)" ondragover="event.preventDefault();this.classList.add('over')" ondragleave="this.classList.remove('over')">
+        ${st.placed.map((w,i)=>`<span class="drag-word placed" draggable="true" ondragstart="dragPlaced(event,${i})" onclick="removePlaced(${i})">${w}</span>`).join('')}
+        ${st.placed.length===0?'<span class="text-gray-400 text-sm p-2">👆 Nhấn vào từ bên dưới hoặc kéo thả vào đây</span>':''}
+      </div>
+      <div class="flex flex-wrap gap-1 mb-3" id="wordBank">
+        ${st.available.map((w,i)=>`<span class="drag-word" draggable="true" ondragstart="dragWord(event,${i})" onclick="addWord(${i})">${w}</span>`).join('')}
+      </div>
+      <button onclick="submitOrdering()" class="px-6 py-2 rounded-xl font-bold text-white" style="background:linear-gradient(135deg,#0284c7,#f472b6)">Check ✅</button>
+      <button onclick="resetOrdering()" class="px-4 py-2 rounded-xl font-bold text-sky-700 bg-sky-50 border-2 border-sky-200 ml-2">Reset 🔄</button>`;
+    }
+  }
+
+  html += `</div>`; // close question box
+
+  // Explanation
+  if(isAnswered){
+    const wasCorrect = q.type === 'mcq' ? answered[currentSection][currentQ] === q.correct : answered[currentSection][currentQ] === '__correct__';
+    html += `<div class="explain-box bg-gradient-to-br ${wasCorrect?'from-green-50 to-emerald-50 border-green-200':'from-red-50 to-pink-50 border-red-200'} border-2 rounded-2xl p-5 mb-4">
+      <p class="font-bold text-lg mb-2">${wasCorrect?'🎉 Chính xác! Tuyệt vời!':'😅 Chưa đúng rồi! Xem giải thích nhé:'}</p>
+      ${q.explain}
+    </div>`;
+  }
+
+  // Navigation
+  html += `<div class="flex justify-between items-center mt-4">
+    <button onclick="prevQ()" class="px-5 py-2 rounded-xl font-bold ${currentQ>0?'text-sky-700 bg-sky-50 border-2 border-sky-200':'text-gray-300 bg-gray-50 cursor-default'}" ${currentQ===0?'disabled':''}>⬅ Trước</button>
+    <div class="flex gap-2">
+      ${isAnswered && q.type!=='mcq'?'':(isAnswered?'':`<span class="text-sm text-gray-400 self-center">Chọn đáp án...</span>`)}
+    </div>
+    <button onclick="nextQ()" class="px-5 py-2 rounded-xl font-bold text-white" style="background:${isAnswered?'linear-gradient(135deg,#0284c7,#f472b6)':'#cbd5e1'}" ${!isAnswered?'disabled':''}>Tiếp ➡</button>
+  </div>`;
+
+  html += `</div>`;
+  document.getElementById('mainContent').innerHTML = html;
+}
+
+function selectAnswer(idx){
+  if(answered[currentSection][currentQ] !== null) return;
+  if(audioCtx.state==='suspended') audioCtx.resume();
+  const q = sections[currentSection].questions[currentQ];
+  answered[currentSection][currentQ] = idx;
+  if(idx === q.correct){ scores[currentSection]++; playSound('correct'); }
+  else { playSound('wrong'); }
+  renderQuestion();
+}
+
+function submitRewrite(){
+  const input = document.getElementById('rewriteInput');
+  if(!input || !input.value.trim()) return;
+  if(audioCtx.state==='suspended') audioCtx.resume();
+  const q = sections[currentSection].questions[currentQ];
+  const userAns = input.value.trim();
+  const normalize = s => s.toLowerCase().replace(/[.,!?]/g,'').replace(/\s+/g,' ').trim();
+  const isCorrect = normalize(userAns) === normalize(q.answer) || (q.alternates||[]).some(a => normalize(userAns) === normalize(a));
+  if(isCorrect){ answered[currentSection][currentQ] = '__correct__'; scores[currentSection]++; playSound('correct'); }
+  else { answered[currentSection][currentQ] = userAns; playSound('wrong'); }
+  renderQuestion();
+}
+
+// Ordering
+function shuffleArray(arr){ for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr; }
+
+function addWord(idx){
+  const q = sections[currentSection].questions[currentQ];
+  const key = 'ord_'+q.id;
+  const st = orderingState[key];
+  st.placed.push(st.available[idx]);
+  st.available.splice(idx,1);
+  renderQuestion();
+}
+function removePlaced(idx){
+  const q = sections[currentSection].questions[currentQ];
+  const key = 'ord_'+q.id;
+  const st = orderingState[key];
+  st.available.push(st.placed[idx]);
+  st.placed.splice(idx,1);
+  renderQuestion();
+}
+function resetOrdering(){
+  const q = sections[currentSection].questions[currentQ];
+  const key = 'ord_'+q.id;
+  orderingState[key] = { available: shuffleArray([...q.words]), placed: [] };
+  renderQuestion();
+}
+function dragWord(e,idx){ e.dataTransfer.setData('text/plain','bank_'+idx); }
+function dragPlaced(e,idx){ e.dataTransfer.setData('text/plain','placed_'+idx); }
+function dropWord(e){
+  e.preventDefault();
+  const data = e.dataTransfer.getData('text/plain');
+  if(data.startsWith('bank_')) addWord(parseInt(data.split('_')[1]));
+}
+function submitOrdering(){
+  const q = sections[currentSection].questions[currentQ];
+  const key = 'ord_'+q.id;
+  const st = orderingState[key];
+  if(audioCtx.state==='suspended') audioCtx.resume();
+  const userAns = st.placed.join(' ');
+  if(userAns.toLowerCase() === q.answer.toLowerCase()){ answered[currentSection][currentQ] = '__correct__'; scores[currentSection]++; playSound('correct'); }
+  else { answered[currentSection][currentQ] = userAns; playSound('wrong'); }
+  renderQuestion();
+}
+
+function nextQ(){ if(answered[currentSection][currentQ]!==null){ currentQ++; renderQuestion(); } }
+function prevQ(){ if(currentQ>0){ currentQ--; renderQuestion(); } }
+
+// ===== RESULTS =====
+function renderResults(){
+  const sec = sections[currentSection];
+  const total = sec.questions.length;
+  const score = scores[currentSection];
+  const pct = Math.round((score/total)*100);
+  let emoji = '🏆', msg = 'Xuất sắc!', advice = 'Bạn nắm rất vững kiến thức!';
+  if(pct < 50){ emoji='😅'; msg='Cần cố gắng thêm!'; advice='Hãy ôn lại lý thuyết và làm thêm bài tập nhé.'; }
+  else if(pct < 80){ emoji='👍'; msg='Khá tốt!'; advice='Ôn thêm những phần còn yếu để hoàn thiện hơn.'; }
+
+  const allDone = scores.every((s,i) => answered[i].every(a => a !== null));
+
+  let html = `<div class="pop text-center">
+    <div class="bg-white rounded-3xl p-8 shadow-lg border-2 border-sky-200">
+      <p class="text-6xl mb-4">${emoji}</p>
+      <h2 class="text-2xl font-black text-sky-700 mb-2">${sec.icon} ${sec.name} - Kết quả</h2>
+      <p class="text-5xl font-black mb-2" style="color:${pct>=80?'#22c55e':pct>=50?'#f59e0b':'#ef4444'}">${score}/${total}</p>
+      <p class="text-xl font-bold text-gray-600 mb-1">${msg}</p>
+      <div class="w-full bg-gray-200 rounded-full h-4 my-4 max-w-xs mx-auto">
+        <div class="h-4 rounded-full" style="width:${pct}%;background:linear-gradient(90deg,${sec.color},#f472b6)"></div>
+      </div>
+      <p class="text-gray-500 mb-6">💡 ${advice}</p>
+      <div class="flex justify-center gap-3 flex-wrap">
+        <button onclick="currentQ=0;renderQuestion()" class="px-6 py-3 rounded-xl font-bold text-white" style="background:linear-gradient(135deg,#0284c7,#f472b6)">🔄 Xem lại</button>
+        <button onclick="resetSection()" class="px-6 py-3 rounded-xl font-bold text-sky-700 bg-sky-50 border-2 border-sky-200">🔁 Làm lại</button>
+      </div>`;
+
+  if(allDone){
+    const totalScore = scores.reduce((a,b)=>a+b,0);
+    const totalQs = sections.reduce((a,s)=>a+s.questions.length,0);
+    const totalPct = Math.round((totalScore/totalQs)*100);
+    html += `<div class="mt-8 pt-6 border-t-2 border-sky-100">
+      <h3 class="text-xl font-black text-pink-500 mb-3">🎯 TỔNG KẾT TOÀN BÀI</h3>
+      <p class="text-4xl font-black text-sky-700">${totalScore}/${totalQs} (${totalPct}%)</p>
+      <div class="grid grid-cols-2 gap-2 mt-4 max-w-sm mx-auto text-sm">
+        ${sections.map((s,i)=>`<div class="bg-sky-50 rounded-xl p-2"><b>${s.icon}</b> ${scores[i]}/${s.questions.length}</div>`).join('')}
+      </div>
+    </div>`;
+  }
+
+  html += `</div></div>`;
+  document.getElementById('mainContent').innerHTML = html;
+}
+
+function resetSection(){
+  const sec = sections[currentSection];
+  scores[currentSection] = 0;
+  answered[currentSection] = new Array(sec.questions.length).fill(null);
+  sec.questions.forEach(q => { if(q.type==='ordering') delete orderingState['ord_'+q.id]; });
+  currentQ = 0;
+  renderQuestion();
+}
+
+// ===== INIT =====
+const defaultConfig = {
+  game_title: "🎯 English Practice Test 2",
+  background_color: "#e0f2fe",
+  surface_color: "#ffffff",
+  text_color: "#1e3a5f",
+  primary_action_color: "#0284c7",
+  accent_color: "#f472b6"
+};
+
+function applyConfig(config){
+  const t = config.game_title || defaultConfig.game_title;
+  const el = document.getElementById('mainTitle');
+  if(el) el.textContent = t;
+  document.querySelector('.app-wrap').style.background = `linear-gradient(135deg,${config.background_color||defaultConfig.background_color} 0%,${config.surface_color||defaultConfig.surface_color} 40%,${config.accent_color||defaultConfig.accent_color}33 100%)`;
+}
+
+window.elementSdk.init({
+  defaultConfig,
+  onConfigChange: async (config) => { applyConfig(config); },
+  mapToCapabilities: (config) => ({
+    recolorables: [
+      { get:()=>config.background_color||defaultConfig.background_color, set:(v)=>{config.background_color=v;window.elementSdk.setConfig({background_color:v})} },
+      { get:()=>config.surface_color||defaultConfig.surface_color, set:(v)=>{config.surface_color=v;window.elementSdk.setConfig({surface_color:v})} },
+      { get:()=>config.text_color||defaultConfig.text_color, set:(v)=>{config.text_color=v;window.elementSdk.setConfig({text_color:v})} },
+      { get:()=>config.primary_action_color||defaultConfig.primary_action_color, set:(v)=>{config.primary_action_color=v;window.elementSdk.setConfig({primary_action_color:v})} },
+      { get:()=>config.accent_color||defaultConfig.accent_color, set:(v)=>{config.accent_color=v;window.elementSdk.setConfig({accent_color:v})} },
+    ],
+    borderables: [],
+    fontEditable: { get:()=>config.font_family||'Nunito', set:(v)=>{config.font_family=v;window.elementSdk.setConfig({font_family:v})} },
+    fontSizeable: { get:()=>config.font_size||16, set:(v)=>{config.font_size=v;window.elementSdk.setConfig({font_size:v})} }
+  }),
+  mapToEditPanelValues: (config) => new Map([
+    ["game_title", config.game_title || defaultConfig.game_title]
+  ])
+});
+
+renderQuestion();
+lucide.createIcons();
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9ebbe84d431f1f2b',t:'MTc3NjA5ODM3My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
